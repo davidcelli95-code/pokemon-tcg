@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aggiungi una carta · Collezione</title>
 <link rel="icon" type="image/png" href="../favicon.png">
+<script>/* tema subito, prima del disegno: evita il lampo chiaro */try{document.documentElement.dataset.theme=localStorage.getItem('pkm-tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <style>
 /* IDEA   la pagina di un raccoglitore: a sinistra compili, a destra la bustina in cui la carta scivola dentro
    COLORE blu banda #2A75BB, inchiostro #1D2C5E, giallo #FFCB05 (focus, cartellino), pagina azzurra #EEF4FB
@@ -12,10 +13,24 @@
    UNICA COSA AUDACE la bustina con riflesso e cartellino del prezzo; il resto resta sobrio */
 :root{
  --blu:#2a75bb;--ink:#1d2c5e;--giallo:#ffcb05;--pagina:#eef4fb;--tasca:#fff;--riga:#c3d8ef;--sub:#55618a;
- --rosso:#c62d0b;--verde:#1b7f3b;
+ --rosso:#c62d0b;--verde:#1b7f3b;--navy:#1d2c5e;
+ --off:#f5f8fc;--sleeve:rgba(255,255,255,.55);--sleevef:rgba(255,255,255,.75);
+ --okbg:#dff3e5;--okfg:#0f4d24;--errbg:#fde4dc;--errfg:#7d1b04;--disbg:#9aa6c4;--disfg:#eef2fa;
  --display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
  --text:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+ color-scheme:light;
 }
+/* tema scuro: stessi valori della webapp, stessa preferenza (localStorage pkm-tema) */
+:root[data-theme=dark]{
+ --blu:#7fb6ff;--ink:#e8eefc;--pagina:#0b1330;--tasca:#121c42;--riga:#2a3a72;--sub:#a9b6dd;
+ --off:#0f1838;--sleeve:rgba(255,255,255,.04);--sleevef:rgba(255,255,255,.07);
+ --okbg:#123d24;--okfg:#bff0cf;--errbg:#4a1608;--errfg:#ffd2c4;--disbg:#2a3566;--disfg:#8d9aca;
+ color-scheme:dark;
+}
+:root[data-theme=dark] .band{background:linear-gradient(140deg,#0e1838,#26347a)}
+:root[data-theme=dark] .pills input:checked+span{background:var(--giallo);border-color:var(--giallo);color:var(--navy)}
+:root[data-theme=dark] .go:not([disabled]){background:var(--giallo);color:var(--navy)}
+:root[data-theme=dark] .sleeve.full{border-color:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}   /* altrimenti display:grid di section/.who vince sull'attributo */
 body{margin:0;background:var(--pagina);color:var(--ink);font:16px/1.5 var(--text)}
@@ -28,6 +43,10 @@ a{color:var(--blu)}
 .band img{height:46px;width:auto;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
 .band h1{font:700 30px/1.05 var(--display);letter-spacing:-.02em;margin:0;flex:1}
 .band a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--giallo);padding-bottom:1px;white-space:nowrap}
+.mode{flex:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:transform .35s}
+.mode:active{transform:rotate(-25deg) scale(.94)}
+.mode img{width:44px;height:44px;display:block}.mode .moon{display:none}
+:root[data-theme=dark] .mode .sun{display:none}:root[data-theme=dark] .mode .moon{display:block}
 
 /* impaginazione */
 .page{max-width:1080px;margin:0 auto;padding:28px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
@@ -38,7 +57,7 @@ h2{font:650 19px/1.2 var(--display);margin:0;letter-spacing:-.01em}
 label,.lab{font-weight:600;font-size:14.5px;display:grid;gap:6px}
 input,select{font:16px var(--text);color:var(--ink);background:var(--tasca);border:2px solid var(--riga);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
 input:focus,select:focus{border-color:var(--blu);outline:3px solid var(--giallo);outline-offset:0}
-input[disabled]{background:#f5f8fc;color:var(--sub)}
+input[disabled]{background:var(--off);color:var(--sub)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
 /* pillole: rarità e condizione */
@@ -47,7 +66,7 @@ input[disabled]{background:#f5f8fc;color:var(--sub)}
 .pills input{position:absolute;opacity:0;width:1px;height:1px}
 .pills span{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;border:2px solid var(--riga);background:var(--tasca);font-size:14.5px;font-weight:600;cursor:pointer;user-select:none}
 .pills input:focus-visible+span{outline:3px solid var(--giallo);outline-offset:1px}
-.pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
 .cond span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cb)}
 .cond input:checked+span{background:var(--cb);border-color:var(--cb);color:var(--cf)}
 .cond input:checked+span::before{background:var(--cf);opacity:.85}
@@ -77,11 +96,11 @@ output{display:grid;gap:2px;font-size:13.5px;color:var(--sub);min-width:84px}
 output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* azione e stato */
-.go{font:650 17px var(--display);min-height:54px;border:0;border-radius:12px;background:var(--ink);color:var(--giallo);cursor:pointer;padding:0 28px;justify-self:start}
-.go[disabled]{background:#9aa6c4;color:#eef2fa;cursor:not-allowed}
+.go{font:650 17px var(--display);min-height:54px;border:0;border-radius:12px;background:var(--navy);color:var(--giallo);cursor:pointer;padding:0 28px;justify-self:start}
+.go[disabled]{background:var(--disbg);color:var(--disfg);cursor:not-allowed}
 .status{margin:0;padding:12px 14px;border-radius:10px;font-size:15px}
 .status:empty{display:none}
-.status.ok{background:#dff3e5;color:#0f4d24}.status.err{background:#fde4dc;color:#7d1b04}.status.info{background:var(--tasca);color:var(--sub)}
+.status.ok{background:var(--okbg);color:var(--okfg)}.status.err{background:var(--errbg);color:var(--errfg)}.status.info{background:var(--tasca);color:var(--sub)}
 .done{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .done li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--tasca);border-radius:10px;padding:6px 12px 6px 6px}
 .done img{width:32px;height:45px;object-fit:cover;border-radius:3px}
@@ -90,11 +109,11 @@ output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabu
 
 /* la bustina */
 .side{position:sticky;top:24px;display:grid;gap:18px;justify-items:center}
-.sleeve{position:relative;width:100%;aspect-ratio:63/88;border-radius:16px;padding:12px;background:rgba(255,255,255,.55);border:2px dashed var(--riga);overflow:hidden}
+.sleeve{position:relative;width:100%;aspect-ratio:63/88;border-radius:16px;padding:12px;background:var(--sleeve);border:2px dashed var(--riga);overflow:hidden}
 .sleeve::before{content:"";position:absolute;inset:0;background:url(../deco/pokeball.png) 50% 38%/42% no-repeat;opacity:.1;filter:grayscale(1)}
 .sleeve .ph{position:absolute;inset:auto 24px 20%;margin:0;text-align:center;color:var(--sub);font-size:14.5px}
 .sleeve img{position:relative;display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
-.sleeve.full{border:2px solid rgba(29,44,94,.18);background:rgba(255,255,255,.75);box-shadow:0 18px 30px -18px rgba(29,44,94,.55)}
+.sleeve.full{border:2px solid rgba(29,44,94,.18);background:var(--sleevef);box-shadow:0 18px 30px -18px rgba(29,44,94,.55)}
 .sleeve.full::before,.sleeve.full .ph{display:none}
 /* labbro della bustina e riflesso della plastica */
 .sleeve.full::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
@@ -126,6 +145,7 @@ output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabu
  <img src="../deco/dclogo.png" alt="" width="66" height="46">
  <h1>Aggiungi una carta</h1>
  <a href="../" target="_blank" rel="noopener">Apri la collezione</a>
+ <button class="mode" id="mode" type="button" aria-label="Passa al tema scuro"><img class="sun" src="../deco/pokeball.png" alt=""><img class="moon" src="../deco/ultraball.png" alt=""></button>
 </div></header>
 
 <main class="page">
@@ -197,6 +217,11 @@ const q=$('q'),list=$('list');
 const status=(t,k='info')=>{$('status').textContent=t;$('status').className='status '+k};
 async function api(url,opt){const r=await fetch(url,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
 const radio=(name)=>document.querySelector(`input[name=${name}]:checked`)?.value||'';
+
+// tema chiaro/scuro: stessa chiave della webapp, quindi la scelta vale per entrambe
+const setMode=m=>{document.documentElement.dataset.theme=m;$('mode').setAttribute('aria-label',m==='dark'?'Passa al tema chiaro':'Passa al tema scuro');try{localStorage.setItem('pkm-tema',m)}catch(e){}};
+setMode(document.documentElement.dataset.theme||'light');
+$('mode').addEventListener('click',()=>setMode(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
 // ---------- avvio: set, rarità, condizioni ----------
 Promise.all([api('/api/sets'),fetch('/data.json').then(r=>r.json())]).then(([m,d])=>{
