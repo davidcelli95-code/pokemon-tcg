@@ -12,12 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="Collezione">
 <script>/* tema subito, prima del disegno: evita il lampo chiaro */try{document.documentElement.dataset.theme=localStorage.getItem('pkm-tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* IDEA     il raccoglitore: ogni set è un foglio blu notte con i fori ad anello, le carte stanno in bustine trasparenti
    AUDACIA  una sola: il foglio del raccoglitore e il visore olografico; banda e filtri restano sobri
    COLORE   blu #2A75BB banda, giallo #FFCB05, inchiostro #1D2C5E, foglio #1E2A5C, bordo oro per i pezzi da 100 € in su
-   TIPO     Fredoka (titoli, cifre) + Nunito Sans (testo) */
+   TIPO     Plus Jakarta Sans: geometrico moderno, 800 stretto per le cifre grandi, 500-600 per testo e comandi */
 :root{
  --blu:#2a75bb;--giallo:#ffcb05;--rosso:#e3350d;--navy:#1d2c5e;
  --bg:#eef4fb;--ink:#1d2c5e;--sub:#55618a;--line:#c3d8ef;--row:#fff;--alt:#e6f0fb;
@@ -31,7 +31,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 :focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto}
 
@@ -44,8 +44,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",
 .mons img{height:min(30px,6vw);width:auto;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .worth{padding-right:60px}
 .worth p{margin:0}
-.worth .lead{font:600 17px/1.2 Fredoka,sans-serif;color:#cfe2ff}
-.worth .big{font:700 clamp(46px,7.4vw,76px)/.95 Fredoka,sans-serif;color:var(--giallo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.worth .lead{font:500 16px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;color:#cfe2ff}
+.worth .big{font:800 clamp(48px,7.6vw,84px)/.95 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--giallo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
 .worth .say{font-size:15.5px;color:#e4eeff;max-width:58ch}
 .worth .say b{color:#fff}
 .mix{grid-column:1/-1}
@@ -63,13 +63,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",
 .tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
 .row1{display:flex;gap:10px;flex-wrap:wrap}
 .search{flex:1 1 240px;position:relative}
-.search input{width:100%;font:16px "Nunito Sans",sans-serif;padding:0 14px 0 40px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--row);color:var(--ink)}
+.search input{width:100%;font:16px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 14px 0 40px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--row);color:var(--ink)}
 .search svg{position:absolute;left:13px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--sub)}
-select{font:15px "Nunito Sans",sans-serif;padding:0 32px 0 12px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--row) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a75bb' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);appearance:none;flex:1 1 150px}
+select{font:15px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 32px 0 12px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--row) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a75bb' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);appearance:none;flex:1 1 150px}
 .search input:focus,select:focus{outline:3px solid var(--giallo);outline-offset:0;border-color:var(--blu)}
 .row2{display:flex;gap:10px;margin-top:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .chips,.views{display:flex;gap:6px}
-.chip,.views button{font:600 15px Fredoka,sans-serif;border:2px solid var(--line);background:var(--row);color:var(--ink);border-radius:999px;padding:0 15px;min-height:38px;cursor:pointer}
+.chip,.views button{font:500 14.5px "Plus Jakarta Sans",system-ui,sans-serif;border:2px solid var(--line);background:var(--row);color:var(--ink);border-radius:999px;padding:0 15px;min-height:38px;cursor:pointer}
 .chip[aria-pressed=true],.views button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--giallo)}
 :root[data-theme=dark] .chip[aria-pressed=true],:root[data-theme=dark] .views button[aria-pressed=true]{background:var(--giallo);border-color:var(--giallo);color:var(--navy)}
 .views{background:var(--row);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px}
@@ -84,7 +84,7 @@ main{padding:0 max(4vw,16px) calc(48px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- il foglio del raccoglitore ---------- */
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 10px;flex-wrap:wrap}
-.sh h2{font:600 23px/1.15 Fredoka,sans-serif;margin:0}
+.sh h2{font:700 24px/1.15 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 .sh small{font-size:14.5px;color:var(--sub);white-space:nowrap}
 .leaf{position:relative;background:linear-gradient(180deg,var(--foglio2),var(--foglio) 40%);border-radius:6px 16px 16px 6px;padding:18px 18px 18px 58px;box-shadow:0 18px 34px -22px rgba(10,20,60,.75),inset 0 0 0 1px rgba(255,255,255,.05)}
 /* fori ad anello sul bordo sinistro */
@@ -104,22 +104,122 @@ main{padding:0 max(4vw,16px) calc(48px + env(safe-area-inset-bottom,0px))}
 .pk:hover .art,.pk:focus-visible .art{transform:translateY(-3px)}
 .pk:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
 .pk.top{box-shadow:inset 0 0 0 2px var(--oro),0 0 0 1px rgba(244,196,48,.25),0 6px 18px -8px rgba(244,196,48,.55)}
-.pk .tag{position:absolute;right:10px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,16,42,.84);color:#fff;font:600 13px/1.2 Fredoka,sans-serif;font-variant-numeric:tabular-nums;backdrop-filter:blur(2px)}
+.pk .tag{position:absolute;right:10px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,16,42,.84);color:#fff;font:600 12.5px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;backdrop-filter:blur(2px)}
 .pk .tag i{width:9px;height:9px;border-radius:50%;background:var(--cb);box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 .pk.top .tag{background:var(--oro);color:var(--navy)}
 .pk.top .tag i{box-shadow:0 0 0 1.5px rgba(29,44,94,.5)}
+.pk.vuota{cursor:default}
+/* la carta è fuori dalla bustina mentre la guardi */
+.pk.fuori .art{visibility:hidden}
+
+/* ---------- vista binder: zip a carico laterale, come un binder da collezione vero ----------
+   copertina in tessuto blu notte con profilo imbottito blu e cerniera scura; pagine nere goffrate; tasche saldate a punti;
+   ogni carta in una bustina rigida trasparente. Angoli sempre arrotondati. Il giro pagina: tre pannelli rigidi e due cerniere, vedi leafHTML. */
+.zb{--tess:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;width:min(100%,calc((100dvh - 210px) * 1.42 + 56px));margin:24px auto 0;padding:28px;border-radius:34px;
+ border:6px solid transparent;
+ /* copertina in tessuto blu notte (intonata al fondo del sito) e profilo imbottito blu: la luce sul profilo arriva da
+    in alto a sinistra e si sposta mentre giri la pagina (--turn: 0 a pagina ferma, 1 a metà giro; lo aggiorna paintTurn) */
+ background:var(--tess) padding-box,radial-gradient(140% 120% at 30% 0%,#22306a,#141d44 58%,#0d1433) padding-box,
+  linear-gradient(calc(135deg + var(--turn,0) * 70deg),#8cc0ff 0%,#3d86d4 18%,#2a6db8 45%,#174a86 75%,#2f74c0 100%) border-box;
+ box-shadow:inset 0 2px 1px rgba(255,255,255,.14),inset 0 -2px 2px rgba(0,0,0,.45),inset 0 0 22px rgba(0,0,0,.55),
+  0 1px 0 1px rgba(10,20,50,.6),0 40px 60px -34px rgba(0,0,0,.85),0 6px 14px -6px rgba(0,0,0,.5)}
+/* cerniera: nastro blu scurissimo con i dentini, poco dentro il profilo */
+.zb::before{content:"";position:absolute;inset:3px;border-radius:26px;pointer-events:none;
+ border:5px solid #0a1030;box-shadow:inset 0 0 0 1px rgba(140,190,255,.08),0 0 0 1px rgba(0,0,0,.35);
+ outline:2px dashed rgba(170,205,255,.14);outline-offset:-4px}
+/* dorso: piega morbida al centro */
+.zb::after{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:46px;translate:-50% 0;pointer-events:none;border-radius:20px;
+ background:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 35%,rgba(160,200,255,.06) 50%,rgba(0,0,0,.5) 65%,transparent)}
+/* in corrispondenza del dorso la copertina si piega: profilo (6 px) e cerniera (9-14 px dal bordo) scendono con una curva
+   morbida, in alto e in basso; agli estremi la curva sfuma sopra il bordo dritto, così non c'è un punto di giunta */
+.notch{position:absolute;top:-6px;left:50%;width:320px;height:30px;translate:-50% 0;pointer-events:none;overflow:visible}
+.notch.b{top:auto;bottom:-6px;scale:1 -1}
+/* cursore della cerniera: sotto le pagine (z-index 0), pende dal bordo esterno in basso, fuori dalla zona delle tasche */
+.zip{position:absolute;left:14%;bottom:-22px;z-index:0;width:13px;height:30px;border-radius:7px;
+ background:linear-gradient(90deg,#0b1230,#33427a 40%,#141d44);box-shadow:0 4px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16)}
+.zip::after{content:"";position:absolute;left:3.5px;bottom:5px;width:6px;height:10px;border-radius:3px;background:#050a20;box-shadow:inset 0 1px 1px rgba(255,255,255,.14)}
+/* il libro aperto: due posti pagina; durante il giro sopra c'è il foglio a tre pannelli */
+.bk3{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;perspective:2600px;perspective-origin:50% 40%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.bk3.one{grid-template-columns:1fr;perspective:1700px}
+.slot{position:relative;aspect-ratio:400/548}
+.slot>.pg{position:absolute;inset:0}
+/* ombra che il foglio getta sulle pagine sotto, più forte vicino al dorso */
+.cast{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;border-radius:inherit}
+.sr .cast{background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.25) 30%,transparent 60%)}
+.sl .cast{background:linear-gradient(270deg,rgba(0,0,0,.85),rgba(0,0,0,.25) 30%,transparent 60%)}
+.leaf3{position:absolute;top:0;left:50%;width:50%;height:100%;z-index:5;transform-style:preserve-3d;pointer-events:none}
+.bk3.one .leaf3{left:0;width:100%}
+.sg{position:absolute;top:0;left:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%;will-change:transform}
+.sg .sg{left:100%}
+.fc{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc.fr{transform:translateZ(var(--t2,0))}
+/* le carte in sleeve sporgono dal foglio: ruotando la pagina se ne vede il fianco (--cs, in px, da paintTurn) */
+.fc .pg .pk .art{box-shadow:0 0 0 4px rgba(214,226,255,.12),0 0 0 5px rgba(255,255,255,.30),0 0 0 6px rgba(0,0,0,.35),calc(var(--cs,0px) * .5) 0 0 6px #2b2e35,var(--cs,0px) 0 0 6px #121318,0 7px 12px 1px rgba(0,0,0,.55)}
+.fc.bk{transform:rotateY(180deg) translateZ(var(--t2,0))}
+/* bordo della pagina di taglio: fascia perpendicolare alle facce, larga quanto lo spessore */
+.ed{position:absolute;top:0;left:100%;height:100%;transform-origin:0 50%;transform:translateZ(var(--t2,0)) rotateY(90deg);
+ display:flex;flex-direction:column;gap:2.8%;padding:4.5% 0 7%;box-sizing:border-box}
+.ed.hg{background:#050506}
+.er{flex:1;display:flex}
+/* carta nella sleeve vista di taglio: plastica scura della sleeve, filo appena chiaro del bordo della carta, anima nera */
+.ec{background:linear-gradient(90deg,#1c1f26 0 22%,#5e5b55 22% 34%,#0e0e10 34% 66%,#5e5b55 66% 78%,#1c1f26 78%)}
+/* tasca vuota: solo plastica schiacciata, quasi niente spessore */
+.ee{background:linear-gradient(90deg,transparent 40%,rgba(20,22,27,.8) 40% 60%,transparent 60%)}
+.eo{background:#050506}
+.fp{position:absolute;top:0;height:100%;width:var(--pw)}
+.fp>.pg{position:absolute;inset:0}
+.sh{position:absolute;inset:0;z-index:6;background:#000;opacity:0;pointer-events:none}
+.pg{background:transparent}
+.pi{position:absolute;inset:0;overflow:hidden;background:var(--tess,none),linear-gradient(180deg,#19191c,#111113)}
+.pg.l .pi{border-radius:16px 4px 4px 16px;box-shadow:-1px 0 0 #2a2b30,-3px 1px 0 #0b0b0c,-4px 1px 0 #26272b,-6px 2px 0 #0b0b0c}
+.pg.r .pi{border-radius:4px 16px 16px 4px;box-shadow:1px 0 0 #2a2b30,3px 1px 0 #0b0b0c,4px 1px 0 #26272b,6px 2px 0 #0b0b0c}
+/* un solo foglio di plastica su tutta la pagina: riflesso largo e morbido */
+.pi::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.06) 32%,rgba(255,255,255,.012) 44%,transparent 56%)}
+/* ombra del dorso: la pagina si incurva verso il centro */
+.pi::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
+.pg.r .pi::after{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.2) 5%,transparent 12%)}
+.pg.l .pi::after{background:linear-gradient(270deg,rgba(0,0,0,.7),rgba(0,0,0,.2) 5%,transparent 12%)}
+.pg .pockets{position:absolute;inset:4.5% 5% 7%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3.2% 3.6%}
+/* tasca: plastica fumé con la saldatura a puntini tutto intorno (tra due tasche si vedono due file, come nella foto) */
+.pg .pk{aspect-ratio:auto;width:100%;height:100%;border-radius:9px;background:rgba(255,255,255,.035);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 10px 14px -10px rgba(255,255,255,.06);
+ outline:2px dotted rgba(255,255,255,.27);outline-offset:3px}
+.pg .pk::after{border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 22%)}
+.pg .pk.top{box-shadow:inset 0 0 0 2px var(--oro)}
+/* la carta nella bustina rigida: bordo trasparente smussato, filo di luce, ombra sulla pagina */
+.pg .pk .art{inset:7% 9%;border-radius:5.5%/4%;overflow:hidden;
+ box-shadow:0 0 0 4px rgba(214,226,255,.12),0 0 0 5px rgba(255,255,255,.30),0 0 0 6px rgba(0,0,0,.35),0 7px 12px 1px rgba(0,0,0,.55)}
+.pg .pk .art::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 26%,transparent 70%,rgba(255,255,255,.06))}
+.pg .pk img{-webkit-user-drag:none;user-select:none}
+.pg .pk:hover .art{transform:none}
+.pg .pk.vuota{background:rgba(255,255,255,.02)}
+.pg .pk .tag{right:9%;bottom:4%;font-size:11px;padding:2px 7px 2px 5px;gap:4px;z-index:2}
+.pg .pk .tag i{width:7px;height:7px}
+.bcap{position:absolute;left:6%;right:6%;bottom:2%;margin:0;font:500 12px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;color:#7b7d86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg.l .bcap{text-align:left}.pg.r .bcap{text-align:right}
+.bnav{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 0}
+.bnav p{margin:0;min-width:16ch;text-align:center;font:500 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--sub)}
+.bnav p b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bnav button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px solid var(--line);background:var(--row);color:var(--ink);cursor:pointer}
+.bnav button:hover{border-color:var(--blu)}
+.bnav button:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.bnav button[disabled]{opacity:.35;cursor:default}
+.bnav svg{width:22px;height:22px}
+.bnav small{display:block;font:400 12.5px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--sub)}
 
 /* ---------- vista lista ---------- */
 .list{max-width:920px;margin:0 auto}
 .lgrp{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:24px 0 6px;padding-bottom:6px;border-bottom:3px solid var(--line)}
-.lgrp h2{font:600 19px/1.2 Fredoka,sans-serif;margin:0}.lgrp small{font-size:14px;color:var(--sub)}
+.lgrp h2{font:700 20px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.015em;margin:0}.lgrp small{font-size:14px;color:var(--sub)}
 .li{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--row);cursor:pointer}
 .li:nth-of-type(even){background:var(--alt)}
 .li:focus-visible{outline:3px solid var(--giallo);outline-offset:1px}
 .li .th{width:46px;height:64px;border-radius:4px;background-size:1000% 500%;background-repeat:no-repeat;background-color:var(--alt)}
 .li .nm{font-weight:800;line-height:1.25}.li .st{font-size:13.5px;color:var(--sub)}
-.li .pr{font:700 17px Fredoka,sans-serif;color:var(--pr);white-space:nowrap}
-.cond{font:700 12.5px/1 "Nunito Sans",sans-serif;width:36px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--fg);background:var(--cb)}
+.li .pr{font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--pr);white-space:nowrap}
+.cond{font:700 12px/1 "Plus Jakarta Sans",system-ui,sans-serif;width:36px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--fg);background:var(--cb)}
 .empty{text-align:center;color:var(--sub);padding:48px 10px}
 .foot{font-size:13px;color:var(--sub);margin:30px 0 0}
 
@@ -129,22 +229,53 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
 .vw{height:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;padding:24px max(2vw,10px)}
 .vin{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,380px);gap:40px;align-items:center;justify-content:center;max-height:100%}
 .stage{perspective:1000px;display:grid;place-items:center}
-.c3{--px:.5;--py:.5;position:relative;height:min(78dvh,620px);aspect-ratio:63/88;border-radius:4.5%/3.2%;overflow:hidden;
- transform:rotateX(calc((var(--py) - .5) * -16deg)) rotateY(calc((var(--px) - .5) * 20deg));transition:transform .12s ease-out;
- box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
-.c3.wide{aspect-ratio:auto;height:auto;width:min(60vw,560px);border-radius:12px}
-.c3 img{display:block;width:100%;height:100%;object-fit:cover}
-.c3.wide img{height:auto}
-.foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.18;
+/* tre livelli: .c3 si inclina col puntatore, .flip gira fronte/retro, .face ritaglia (overflow sul .c3 appiattirebbe il 3D) */
+.c3{--px:.5;--py:.5;position:relative;height:min(78dvh,620px);aspect-ratio:63/88;transform-style:preserve-3d;cursor:pointer;touch-action:none;
+ transform:rotateX(calc((var(--py) - .5) * -14deg)) rotateY(calc((var(--px) - .5) * 18deg));transition:transform .55s cubic-bezier(.25,1.6,.45,1)}
+/* tenuta premuta: la carta segue il dito senza ritardo; lasciandola torna dritta con il rimbalzo della transizione sopra */
+.c3.held{transition:transform .09s ease-out}
+.c3.wide{aspect-ratio:auto;height:auto;width:min(60vw,560px);cursor:default}
+.flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.c3.flipped .flip{transform:rotateY(180deg)}
+.flip.nf{transition:none}
+.face{position:absolute;inset:0;border-radius:4.5%/3.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:#0e1636 no-repeat;background-size:1000% 500%;box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+/* ogni faccia è un gruppo a sé: la fusione di colore di .foil/.glare resta dentro e non appiattisce il 3D di .flip
+   (senza, il front non veniva nascosto e da girata si vedeva specchiato al posto del back) */
+.face{isolation:isolate}
+.face.front{position:relative;height:100%;transform:rotateY(0deg)}
+.face.back{transform:rotateY(180deg)}
+.c3.wide .face{border-radius:12px}
+.face img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.face img.ok{opacity:1}
+.c3.wide .face img{height:auto}
+.gira{all:unset;box-sizing:border-box;justify-self:start;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:500 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.gira:hover{background:rgba(255,255,255,.2)}
+.gira:focus-visible{outline:3px solid var(--giallo)}
+.gira svg{width:20px;height:20px}
+/* la bustina da cui esce la carta: sta nel dialog, sopra lo sfondo scuro, nel punto della tasca */
+.busta{position:fixed;z-index:10;pointer-events:none;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+ background:linear-gradient(180deg,rgba(255,255,255,.16) 0 7px,transparent 7px),linear-gradient(118deg,transparent 34%,rgba(255,255,255,.22) 44%,transparent 54%),rgba(255,255,255,.06)}
+dialog[open]::backdrop{animation:bdin .35s ease-out}
+dialog.closing::backdrop{animation:bdout .45s ease-in forwards}
+@keyframes bdin{from{opacity:0}}@keyframes bdout{to{opacity:0}}
+dialog.opening .info,dialog.opening .vw>.nav,dialog.opening .x{animation:fin .35s .5s both}
+dialog.closing .info,dialog.closing .nav,dialog.closing .x{opacity:0;transition:opacity .15s}
+@keyframes fin{from{opacity:0;translate:0 8px}}
+/* luce sulla superficie: compare solo mentre tieni premuto, su tutte le carte */
+.glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .35s;
+ background:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.8),rgba(255,255,255,.18) 32%,transparent 62%)}
+.c3.held .glare{opacity:calc(.15 + var(--m,0) * .5)}
+/* bande olografiche quasi invisibili a carta ferma; compaiono man mano che la inclini (--m, da 0 a 1) */
+.foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:calc(.05 + var(--m,0) * .5);transition:opacity .3s;
  background:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.55),transparent 42%),
   repeating-linear-gradient(115deg,#ff6b8b 0 5%,#ffd36b 5% 10%,#6bffd1 10% 15%,#6bb5ff 15% 20%,#c56bff 20% 25%);
  background-size:100% 100%,240% 240%;background-position:center,calc(var(--px)*100%) calc(var(--py)*100%)}
-.c3.rare .foil{opacity:.42}
 .info{display:grid;gap:14px;align-content:center}
 .info .set{margin:0;color:#b8c8f0;font-size:15px}
-.info h2{margin:0;font:700 clamp(28px,3.4vw,40px)/1.05 Fredoka,sans-serif;letter-spacing:-.01em}
+.info h2{margin:0;font:800 clamp(28px,3.4vw,42px)/1.05 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.01em}
 .vp{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.07)}
-.vp b{font:700 34px/1 Fredoka,sans-serif;color:var(--giallo);font-variant-numeric:tabular-nums}
+.vp b{font:800 34px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;color:var(--giallo);font-variant-numeric:tabular-nums}
 .vp span{color:#c9d5f4;font-size:14.5px}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0;font-size:15px}
 .info dt{color:#a9b8e2}.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
@@ -164,7 +295,7 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
  .tog{display:grid;place-items:center;position:absolute;left:50%;bottom:-17px;translate:-50% 0;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--row);color:var(--blu);padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15);z-index:6}
  .tog svg{width:18px;height:18px;transition:rotate .2s}
  .tools.closed{padding-top:0;padding-bottom:10px}.tools.closed .wrap{display:none}.tools.closed .tog svg{rotate:180deg}
- .tog i{position:absolute;top:-5px;right:-7px;min-width:17px;height:17px;border-radius:9px;background:var(--rosso);color:#fff;font:800 10.5px/17px "Nunito Sans",sans-serif;font-style:normal;padding:0 4px;display:none}
+ .tog i{position:absolute;top:-5px;right:-7px;min-width:17px;height:17px;border-radius:9px;background:var(--rosso);color:#fff;font:700 10.5px/17px "Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;padding:0 4px;display:none}
  .tools.closed .tog i.on{display:block}
  .chips{flex:1 1 100%}.chips .chip{flex:1 1 0;padding:0 4px;font-size:14px}
  .leaf{padding:12px 10px 12px 40px;border-radius:4px 12px 12px 4px}
@@ -174,12 +305,20 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
  .vw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:56px 12px 14px;gap:12px;overflow:auto}
  .vin{grid-template-columns:1fr;gap:18px;justify-items:center}
  .c3{height:auto;width:min(78vw,330px)}
+ .zb{padding:12px;border-radius:18px}
+ .zb::before{inset:4px;border-radius:14px;border-width:2px}
+ .zb::after,.zip,.notch{display:none}
+ .pg .pk{border-radius:6px;outline-width:1.5px;outline-offset:2px}
+ .pg .pk .art{box-shadow:0 0 0 2px rgba(214,226,255,.12),0 0 0 3px rgba(255,255,255,.28),0 4px 8px rgba(0,0,0,.55)}
+ .pg .pk .tag{font-size:10px;padding:1px 5px 1px 4px}
+ .bcap{font-size:11px}
+ .gira{justify-self:center}
  .info{width:100%}
  .navs{display:flex;justify-content:center;gap:16px}
  .vw>.nav{display:none}
 }
 @media (min-width:761px){.navs{display:none}}
-@media (prefers-reduced-motion:reduce){.c3,.pk .art,.pk img,.bar i{transition:none}.c3{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.pk .art,.pk img,.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -223,7 +362,8 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
     <button class="chip" data-k="sealed" aria-pressed="false">Sigillati</button>
    </div>
    <div class="views" id="views" role="group" aria-label="Vista">
-    <button data-v="binder" aria-pressed="true">Raccoglitore</button>
+    <button data-v="fogli" aria-pressed="true">Fogli</button>
+    <button data-v="album" aria-pressed="false">Binder</button>
     <button data-v="list" aria-pressed="false">Lista</button>
    </div>
   </div>
@@ -235,7 +375,7 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
  <div class="wrap">
   <p class="count"><span id="cnt"></span><span class="gold" id="gold">Bordo oro: pezzi da 100 € in su</span></p>
   <div id="out"><p class="empty">Caricamento della collezione…</p></div>
-  <p class="foot">Valori indicativi da inserzioni Cardmarket, prezzi richiesti e non venduti. Immagini: versione inglese della carta dal database pokemontcg.io, foto personali per gradate, promo asiatiche e sigillati.</p>
+  <p class="foot">Valori indicativi da inserzioni Cardmarket, prezzi richiesti e non venduti. Immagini: versione inglese della carta dal database pokemontcg.io, foto personali per gradate, promo asiatiche e sigillati. Il retro è un'immagine comune finché la carta non ha la sua foto.</p>
  </div>
 </main>
 
@@ -243,12 +383,16 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
  <div class="vw">
   <button class="nav" id="vprev" type="button" aria-label="Carta precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="vin">
-   <div class="stage" id="stage"><div class="c3" id="c3"><img id="vimg" alt=""><span class="foil"></span></div></div>
+   <div class="stage" id="stage"><div class="c3" id="c3"><div class="flip" id="flip">
+    <div class="face front" id="vfront"><img id="vimg" alt=""><span class="foil" id="vfoil"></span><span class="glare"></span></div>
+    <div class="face back" id="vbackf" aria-hidden="true"><img id="vback" alt=""><span class="glare"></span></div>
+   </div></div></div>
    <div class="info">
     <p class="set" id="vset"></p>
     <h2 id="vwn"></h2>
     <div class="vp"><b id="vval"></b><span id="vrng"></span></div>
     <dl id="vdl"></dl>
+    <button class="gira" id="vflip" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Mostra il back</span></button>
     <p class="pos" id="vpos"></p>
     <div class="navs"><button class="nav" id="vprev2" type="button" aria-label="Carta precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nav" id="vnext2" type="button" aria-label="Carta successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
    </div>
@@ -263,7 +407,44 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
 const COND={MT:['#1b7f3b','#fff','Mint'],NM:['#4caf50','#fff','Near Mint'],EX:['#a5d46a','#1d2c5e','Excellent'],GD:['#ffcb05','#1d2c5e','Good'],LP:['#f7a440','#1d2c5e','Light Played'],PL:['#e8673a','#fff','Played'],PO:['#cc0000','#fff','Poor']};
 const CAT={vintage:['Vintage','#ffcb05'],modern:['Moderne','#ffffff'],sealed:['Sigillati','#ff6b4a']};
 const TOP=100;                                  // bordo oro da questo prezzo in su
-const RARE=/holo|\bsir\b|\bir\b|\bur\b|\bex\b|gx|vmax|vstar|\bv\b|shining|secret|futuristic|legend|full art|prism|star|break|lv\.x|gold/i;
+// ---------- olografia: quale carta brilla e dove ----------
+// 'frame' = holo solo dentro la cornice del disegno; 'rev' = reverse holo, brilla tutto TRANNE la cornice;
+// 'full' = carta intera (full art, illustrazioni, e le moderne ex/GX/V col disegno a tutta carta); '' = niente
+const FULL=/\b(IR|SIR|AR|SAR|UR|HR)\b|full art|trainer gallery|alternative art|secret|gold|futuristic|rainbow|ultra rare|special illustration/i;
+const BLEED=/\b(ex|gx|v|vmax|vstar|vastro)\b/i;
+const SHINE=/holo|shining|shiny|\bstar\b|prime|lv\.x|break|leggenda|legend|reprint/i;
+function holoKind(x){
+ if(x.k==='sealed'||/\b(psa|bgs|cgc)\b/i.test(x.note))return '';          // sigillati e gradate: la foto non è la carta nuda
+ const t=(x.note||'').replace(/verificare se reverse holo[^.,;]*/ig,''),all=t+' '+x.n;   // "da verificare" non conta
+ if(/reverse|master ball|pok[eé] ?ball/i.test(t))return 'rev';
+ if(/non holo/i.test(t))return '';
+ if(FULL.test(t)||x.k==='modern'&&BLEED.test(all))return 'full';
+ if(SHINE.test(all)||BLEED.test(all))return 'frame';
+ if(x.k==='vintage'&&!t.trim()&&x.s!=='WP')return 'frame';                // le holo vintage scritte senza nota
+ return '';
+}
+// cornice del disegno in % della carta [sinistra, alto, destra, basso], misurata su una carta per impaginazione
+const FRAME={wotc:[10,11.5,90,51],ecard:[10.5,14,97,49],ecardT:[9,23,97,52],exera:[6.5,7.5,93.5,48],sv:[7.5,9.5,93,51],shining:[13,17,91,52]};
+const LAYOUT={EX:'ecard',AQ:'ecard',SS:'exera',DR:'exera'};
+// e-card: il disegno arriva quasi al bordo destro; Allenatori e Aiuto hanno il disegno più in basso (riconosciuti dalla nota)
+const frameOf=x=>{const l=/^shining /i.test(x.n)?'shining':LAYOUT[x.s]||(x.k==='vintage'||x.s==='30C'?'wotc':'sv');
+ return FRAME[l==='ecard'&&/aiuto|allenatore|strumento|stadio|trainer/i.test(x.note)?'ecardT':l]};
+// finestra del disegno delle e-card (Expedition, Aquapolis), mediana di 5 carte: angoli sinistri molto arrotondati,
+// lato alto all'11,9% che scende al 14% sotto la linguetta "Basic/Stage Pokémon", lato destro al 97%, basso al 48,6%
+const ECARD_WIN=(()=>{
+ const p=[],arc=(cx,cy,rx,ry,a0,a1)=>{for(let i=0;i<=10;i++){const a=(a0+(a1-a0)*i/10)*Math.PI/180;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}};
+ arc(26,21,16,9.15,180,270);                        // angolo in alto a sinistra: da (10;21) a (26;11,85)
+ p.push([71.5,11.85],[74,14],[97,14],[97,48.6]);    // lato alto, linguetta, lato destro
+ arc(26,39.5,16,9.1,90,180);                        // angolo in basso a sinistra: da (26;48,6) a (10;39,5)
+ p.push(p[0]);                                      // chiude la forma (serve al buco delle reverse)
+ return p.map(([x,y])=>`${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',');
+})();
+function foilStyle(x){
+ const k=holoKind(x),f=frameOf(x),[l,t,r,b]=f,win=f===FRAME.ecard?ECARD_WIN:null;
+ if(k==='frame')return win?`clip-path:polygon(${win})`:`inset:${t}% ${100-r}% ${100-b}% ${l}%`;
+ if(k==='rev')return `clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${win||`${l}% ${t}%,${l}% ${b}%,${r}% ${b}%,${r}% ${t}%,${l}% ${t}%`})`;
+ return k==='full'?'':'display:none';
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // useGrouping 'always': in italiano il browser non metterebbe il punto nei numeri di 4 cifre (9760 ma 11.796)
 const int=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'});
@@ -271,8 +452,12 @@ const eur=v=>v==null||v===''?'—':(v<10&&v%1?v.toLocaleString('it-IT',{minimumF
 const $=id=>document.getElementById(id);
 const sum=(a,f)=>a.reduce((t,x)=>t+(+x[f]||0),0);
 const sprite=x=>x.t?`background-image:url(sp/${x.t[0]}.jpg);background-position:${x.t[1]/9*100}% ${x.t[2]/4*100}%`:'';
-let D=[],cur=[],vi=-1,st={q:'',s:'',c:'',k:'',so:'album',v:'binder'};
+const BACK='deco/retro.jpg';                    // retro comune finché la carta non ha la sua foto (campo b)
+const PER=9;                                    // tasche per pagina del binder
+// animazioni sempre attive, anche se Windows chiede di ridurle (scelta di David del 05/12/2026)
+let D=[],cur=[],vi=-1,PAGES=[],pg=0,st={q:'',s:'',c:'',k:'',so:'album',v:'fogli'};
 try{const s=JSON.parse(localStorage.getItem('pkm-filtri')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+if(st.v==='binder')st.v='fogli';                // fino al 05/12/2026 "binder" era il nome della vista a fogli
 const save=()=>{try{localStorage.setItem('pkm-filtri',JSON.stringify(st))}catch(e){}};
 
 // tema
@@ -301,18 +486,196 @@ function figs(rows){
 }
 
 // ---------- raccoglitore ----------
-const pocket=(x,i)=>{const c=COND[x.c]||['#999'];return `<button class="pk${(x.p||0)>=TOP?' top':''}${x.k==='sealed'?' sealed':''}" data-i="${i}" aria-label="${esc(x.n)}, ${esc(x.sn)}${x.num!=='—'?' '+esc(x.num):''}, ${esc(eur(x.p))}, ${esc(x.c)}"><span class="art" style="${sprite(x)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="tag"><i style="--cb:${c[0]}"></i>${eur(x.p)}</span></button>`};
+const pocket=(x,i)=>{const c=COND[x.c]||['#999'];return `<button class="pk${(x.p||0)>=TOP?' top':''}${x.k==='sealed'?' sealed':''}" data-i="${i}" aria-label="${esc(x.n)}, ${esc(x.sn)}${x.num!=='—'?' '+esc(x.num):''}, ${esc(eur(x.p))}, ${esc(x.c)}"><span class="art" style="${sprite(x)}">${x.f||x.img?`<img src="${esc(x.f||x.img)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="tag"><i style="--cb:${c[0]}"></i>${eur(x.p)}</span></button>`};
 const leaf=(title,sub,items)=>`<div class="sh"><h2>${esc(title)}</h2><small>${sub}</small></div><div class="leaf"><div class="pockets">${items}</div></div>`;
 const row=(x,i)=>{const c=COND[x.c]||['#999','#fff',x.c];return `<button class="li" data-i="${i}"><span class="th" style="${sprite(x)}"></span><span><div class="nm">${esc(x.n)}</div><div class="st">${esc(x.sn)}${x.num!=='—'?', '+esc(x.num):''}</div></span><span class="pr">${eur(x.p)}</span><span class="cond" style="--cb:${c[0]};--fg:${c[1]}" title="${esc(c[2])}">${esc(x.c)}</span></button>`};
 
-function render(){
+// ---------- binder: zip a carico laterale; il giro pagina è nostro ----------
+// Una pagina piena di carte non si incurva come una rivista: sono tre pannelli rigidi (le tre colonne di tasche)
+// uniti da due cerniere (gli spazi tra le colonne) che cedono di pochi gradi. Il bordo esterno segue il dito;
+// i pannelli verso il dorso lo inseguono con una molla smorzata, per questo la pagina si flette e poi si raddrizza.
+const ARROW=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6'}"/></svg>`;
+// ogni gruppo (in ordine album: ogni set) comincia su una pagina nuova
+function paginate(groups){
+ const out=[];
+ for(const g of groups){const n=Math.ceil(g.idx.length/PER);for(let k=0;k<n;k++)out.push({t:g.t,k:k+1,n,idx:g.idx.slice(k*PER,(k+1)*PER)})}
+ return out;
+}
+// una pagina nera con 9 tasche; side l = pagina sinistra, r = destra. Fuori dall'elenco: pagina con tasche vuote.
+function page(i,side){
+ const p=PAGES[i],cells=p?p.idx.map(j=>pocket(cur[j],j)).join(''):'';
+ return `<div class="pg ${side}"><div class="pi"><div class="pockets">${cells}${'<span class="pk vuota" aria-hidden="true"></span>'.repeat(PER-(p?p.idx.length:0))}</div><p class="bcap">${p?esc(p.t)+(p.n>1?` · ${p.k}/${p.n}`:''):''}</p></div></div>`;
+}
+const slot=(html,c)=>`<div class="slot ${c}">${html}<i class="cast"></i></div>`;
+// le immagini già in cache compaiono subito, senza dissolvenza
+function loaded(){for(const im of $('out').querySelectorAll('.pk img'))if(im.complete&&im.naturalWidth)im.classList.add('ok')}
+const wide=matchMedia('(min-width:761px)');      // da qui in su il binder è aperto su due pagine
+const two=()=>wide.matches;
+let TURN=null,flipAt=-1e9;                       // TURN: il giro in corso; flipAt: ultimo trascinamento di pagina
+function navUpdate(){
+ const n=$('bnav');if(!n)return;
+ const b=Math.min(PAGES.length,pg+(two()?2:1));
+ n.querySelector('p').innerHTML=(b-pg>1?`Pagine <b>${pg+1}–${b}</b>`:`Pagina <b>${pg+1}</b>`)+` di ${PAGES.length}<small>${esc([...new Set(PAGES.slice(pg,b).map(p=>p.t))].join(' · '))}</small>`;
+ n.querySelector('[data-turn="-1"]').disabled=pg<=0;
+ n.querySelector('[data-turn="1"]').disabled=b>=PAGES.length;
+}
+function drawAlbum(){
+ TURN=null;if(two())pg-=pg%2;
+ $('out').innerHTML=`<div class="zb"><i class="zip" aria-hidden="true"></i><svg class="notch" viewBox="0 0 320 30" aria-hidden="true"><defs><linearGradient id="nft"><stop offset="0" stop-color="#000"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="nmt" maskUnits="userSpaceOnUse" x="0" y="-4" width="320" height="36"><rect x="0" y="-4" width="320" height="36" fill="url(#nft)"/></mask><linearGradient id="npt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa9ea"/><stop offset="1" stop-color="#245f9e"/></linearGradient></defs><path d="M-2 -2H322V0C230 0 210 9 160 9S90 0 0 0Z" fill="var(--bg)"/><g mask="url(#nmt)" fill="none"><path d="M0 3C90 3 110 12 160 12S230 3 320 3" stroke="url(#npt)" stroke-width="6"/><path d="M0 11.5C90 11.5 110 20.5 160 20.5S230 11.5 320 11.5" stroke="#0a1030" stroke-width="5"/><path d="M0 11.5C90 11.5 110 20.5 160 20.5S230 11.5 320 11.5" stroke="rgba(170,205,255,.16)" stroke-width="2" stroke-dasharray="2 3"/></g></svg><svg class="notch b" viewBox="0 0 320 30" aria-hidden="true"><defs><linearGradient id="nfb"><stop offset="0" stop-color="#000"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="nmb" maskUnits="userSpaceOnUse" x="0" y="-4" width="320" height="36"><rect x="0" y="-4" width="320" height="36" fill="url(#nfb)"/></mask><linearGradient id="npb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa9ea"/><stop offset="1" stop-color="#245f9e"/></linearGradient></defs><path d="M-2 -2H322V0C230 0 210 9 160 9S90 0 0 0Z" fill="var(--bg)"/><g mask="url(#nmb)" fill="none"><path d="M0 3C90 3 110 12 160 12S230 3 320 3" stroke="url(#npb)" stroke-width="6"/><path d="M0 11.5C90 11.5 110 20.5 160 20.5S230 11.5 320 11.5" stroke="#0a1030" stroke-width="5"/><path d="M0 11.5C90 11.5 110 20.5 160 20.5S230 11.5 320 11.5" stroke="rgba(170,205,255,.16)" stroke-width="2" stroke-dasharray="2 3"/></g></svg><div class="bk3${two()?'':' one'}" id="bk3">${two()?slot(page(pg,'l'),'sl')+slot(page(pg+1,'r'),'sr'):slot(page(pg,'r'),'sr')}</div></div>`
+  +`<nav class="bnav" id="bnav" aria-label="Pagine del binder"><button type="button" data-turn="-1" aria-label="Pagina precedente">${ARROW(-1)}</button><p></p><button type="button" data-turn="1" aria-label="Pagina successiva">${ARROW(1)}</button></nav>`;
+ loaded();navUpdate();
+}
+
+// cerniere a metà dei due spazi tra le colonne (tasche dentro il 5% di bordo, spazi del 3,6%): 34,4% e 65,6%
+const HINGE=[.344,.656];
+const MAXBEND=[0,10,16];                          // gradi massimi di piega: cerniera vicina al dorso, cerniera esterna
+// il foglio che gira: pannello del dorso > pannello centrale > pannello esterno, uno dentro l'altro (si sommano le rotazioni).
+// Fronte = pagina destra che parte; retro = pagina sinistra che arriva (ogni pannello ne mostra la striscia giusta).
+// spessore della pagina, in proporzione alla larghezza: anima di plastica + una carta in bustina per lato
+const CORE=.0035,CARD=.0075;             // foglio nero sottile; carta + sleeve per lato
+// bordo libero della pagina visto di taglio: per ogni riga di tasche carta del front (se c'è), anima, carta del back (se c'è).
+// Tra le righe e ai margini le tasche sono saldate: resta solo l'anima. fi = pagina del front (destra), bi = del back (sinistra)
+function edgeHTML(fi,bi,W){
+ const core=CORE*W,card=CARD*W,has=(i,c,r)=>!!PAGES[i]?.idx[r*3+c];
+ const lay=on=>`<i class="${on?'ec':'ee'}" style="width:${card}px"></i>`;
+ const rows=[0,1,2].map(r=>`<b class="er">${lay(has(fi,2,r))}<i class="eo" style="width:${core}px"></i>${lay(has(bi,0,r))}</b>`).join('');
+ return `<div class="ed" style="width:${core+2*card}px;background:linear-gradient(90deg,transparent ${card}px,#050506 ${card}px ${card+core}px,transparent ${card+core}px)">${rows}</div>`;
+}
+// il foglio che gira: pannello del dorso > pannello centrale > pannello esterno, uno dentro l'altro (si sommano le rotazioni).
+// Fronte = pagina destra che parte; retro = pagina sinistra che arriva (ogni pannello ne mostra la striscia giusta).
+// Le due facce stanno a ±metà spessore; nelle cerniere una fascia scura evita che la piega apra una fessura.
+function leafHTML(fi,bi,W){
+ const front=page(fi,'r'),back=page(bi,'l'),t=(CORE+2*CARD)*W;
+ const w=[HINGE[0]*W,(HINGE[1]-HINGE[0])*W,(1-HINGE[1])*W],x=[0,w[0],w[0]+w[1]];
+ // la faccia sborda di 1 px per lato (copre le giunte): il contenuto va quindi spostato di +1 px, non di -1
+ const face=(cls,html,left)=>`<div class="fc ${cls}" style="left:-1px;right:-1px"><div class="fp" style="left:${-left}px">${html}</div><i class="sh"></i></div>`;
+ let h='';
+ for(let k=2;k>=0;k--){
+  const edge=k===2?edgeHTML(fi,bi,W):'',hinge=k?`<div class="ed hg" style="left:0;width:${t}px"></div>`:'';
+  h=`<div class="sg" style="width:${w[k]}px">${face('fr',front,x[k]-1)}${face('bk',back,W-x[k]-w[k]-1)}${hinge}${edge}${h}</div>`;
+ }
+ return `<div class="leaf3" style="--pw:${W}px;--t2:${(t/2).toFixed(2)}px">${h}</div>`;
+}
+function startTurn(d){                            // d = 1 avanti, -1 indietro
+ const sp=two()?2:1,to=pg+d*sp,bk=$('bk3');
+ if(TURN||!bk||to<0||to>=PAGES.length)return null;
+ const W=bk.querySelector('.sr').offsetWidth,lo=d>0?pg:to,hi=d>0?to:pg;
+ bk.innerHTML=two()?slot(page(lo,'l'),'sl')+slot(page(hi+1,'r'),'sr')+leafHTML(lo+1,hi,W)
+                   :slot(page(hi,'r'),'sr')+leafHTML(lo,-1,W);
+ loaded();
+ const leaf=bk.querySelector('.leaf3'),sg=[...leaf.querySelectorAll('.sg')];
+ const a0=d>0?0:-180;
+ TURN={d,to,W,sg,sh:sg.map(s=>[...s.children].filter(c=>c.classList.contains('fc')).map(f=>f.lastElementChild)),
+  cast:[...bk.querySelectorAll('.cast')],leaf,t2:(CORE+2*CARD)*W/2,th:[a0,a0,a0],om:[0,0,0],T:a0,gy:.5,drag:false,end:null};
+ paintTurn();return TURN;
+}
+// un passo di fisica (gradi, secondi): il bordo esterno insegue il bersaglio, ogni pannello insegue quello più esterno
+function stepTurn(dt){
+ // presa dall'angolo (gy lontano da metà) le cerniere cedono di più: la pagina si flette; dal centro resta più compatta
+ // giro con le frecce (t.auto): cerniere molto più morbide e piega doppia, la pagina "frusta" di più che a mano
+ const t=TURN,th=t.th,om=t.om,corner=Math.abs(t.gy-.5)*2,kT=t.drag||t.sweep?260:95,cT=t.drag||t.sweep?30:14,
+  flex=t.auto?2:1+.35*corner,
+  // vicino all'arrivo smorzamento critico (c = 2·√k): la piega si spegne il più in fretta possibile senza ondeggiare
+  near=!t.drag&&t.end!==null&&Math.abs(t.end-th[2])<25,kH=near?160:t.auto?62:130-55*corner,cH=near?25.3:t.auto?9.5:17-4*corner;
+ om[2]+=((near?200:kT)*(t.T-th[2])-(near?28.3:cT)*om[2])*dt;
+ om[1]+=(kH*(th[2]-th[1])-cH*om[1])*dt;
+ om[0]+=(kH*(th[1]-th[0])-cH*om[0])*dt;
+ for(let k=0;k<3;k++)th[k]+=om[k]*dt;
+ for(const k of [2,1]){const mb=MAXBEND[k]*flex,b=th[k]-th[k-1];if(Math.abs(b)>mb){th[k-1]=th[k]-Math.sign(b)*mb;om[k-1]=om[k]}}
+ // le pagine si posano sui fermi senza rimbalzare
+ for(let k=0;k<3;k++){if(th[k]<-180){th[k]=-180;if(om[k]<0)om[k]=0}else if(th[k]>0){th[k]=0;if(om[k]>0)om[k]=0}}
+}
+function paintTurn(){
+ const t=TURN,th=t.th,R=Math.PI/180;
+ // spessore pieno solo di taglio, zero a pagina distesa: all'inizio e alla fine il foglio coincide con la pagina piatta
+ t.leaf.style.setProperty('--t2',(t.t2*Math.abs(Math.sin(th[1]*R))).toFixed(2)+'px');
+ // i pannelli ruotano solo attorno alle cerniere verticali (bordi in comune): la pagina resta un pezzo unico
+ t.sg[0].style.transform=`rotateY(${th[0]}deg)`;
+ t.sg[1].style.transform=`rotateY(${th[1]-th[0]}deg)`;
+ t.sg[2].style.transform=`rotateY(${th[2]-th[1]}deg)`;
+ for(let k=0;k<3;k++)t.sg[k].style.setProperty('--cs',(CARD*t.W*.9*Math.abs(Math.sin(th[k]*R))).toFixed(2)+'px');
+ // ombra di ogni pannello secondo il suo angolo, sfumata verso quella del vicino: le cerniere sembrano pieghe, non tagli
+ const a=th.map(v=>.4*Math.sin(-v*R));
+ for(let k=0;k<3;k++){
+  const l=k?(a[k-1]+a[k])/2:a[k],r=k<2?(a[k+1]+a[k])/2:a[k];
+  for(const [j,el] of t.sh[k].entries()){           // j 0 = fronte, 1 = retro (sul retro destra e sinistra si scambiano)
+   const L=j?r:l,Rr=j?l:r;
+   el.style.opacity=1;
+   el.style.background=`linear-gradient(90deg,rgba(0,0,0,${L.toFixed(3)}),rgba(0,0,0,${a[k].toFixed(3)}) 22%,rgba(0,0,0,${a[k].toFixed(3)}) 78%,rgba(0,0,0,${Rr.toFixed(3)}))`;
+  }
+ }
+ const sA=Math.sin(-th[0]*R);
+ document.querySelector('.zb')?.style.setProperty('--turn',Math.sin(-th[2]*R).toFixed(3));   // 0 a pagina ferma, 1 a metà giro: niente salti a fine giro
+ t.cast.forEach(c=>{c.style.opacity=(c.parentNode.classList.contains('sr')?.6:.4)*sA});
+}
+let lastTs=0;
+function loop(ts){
+ const t=TURN;if(!t)return;
+ const dt=Math.min(.034,lastTs?(ts-lastTs)/1000:.016);lastTs=ts;
+ // frecce e pulsanti: il bersaglio avanza lungo tutto il giro come una mano (lento all'inizio e alla fine)
+ if(t.sweep){const s=t.sweep;if(s.t0==null)s.t0=ts;   // l'orologio parte dal primo fotogramma: niente scatto iniziale
+  const q=Math.min(1,(ts-s.t0)/s.dur),e=q<.5?4*q*q*q:1-(-2*q+2)**3/2;t.T=s.from+(s.to-s.from)*e;if(q>=1){t.sweep=null;t.end=s.to}}
+ for(let i=0;i<4;i++)stepTurn(dt/4);
+ paintTurn();
+ if(!t.drag&&t.end!==null&&t.th.every(a=>Math.abs(a-t.end)<.12)&&t.om.every(w=>Math.abs(w)<3)){
+  if(t.end===(t.d>0?-180:0))pg=t.to;
+  TURN=null;drawAlbum();return;
+ }
+ requestAnimationFrame(loop);
+}
+function run(){lastTs=0;requestAnimationFrame(loop)}
+// lasciata la pagina: finisce il giro se hai superato metà o l'hai lanciata, altrimenti torna indietro
+function releaseTurn(){
+ const t=TURN;t.drag=false;
+ const p=t.d>0?-t.th[2]/180:1+t.th[2]/180,v=t.d>0?-t.om[2]:t.om[2];
+ const done=v>260||(p>.5&&v>-260);
+ const from=t.d>0?0:-180,dest=t.d>0?-180:0;   // angolo di partenza e di arrivo del giro
+ t.end=t.T=done?dest:from;
+}
+// frecce e pulsanti: lo stesso movimento, come se la pagina fosse presa poco sotto il centro
+const SWEEP=1400;                                // durata del giro con frecce e pulsanti, in millisecondi
+function turn(d){const t=startTurn(d);if(!t)return;t.gy=.62;t.auto=true;t.sweep={t0:null,dur:SWEEP,from:d>0?0:-180,to:d>0?-180:0};run()}
+// porta il binder alla pagina che contiene la carta i (alla chiusura della scheda), senza animazione
+function goToCard(i){
+ const p=PAGES.findIndex(x=>x.idx.includes(i));if(p<0)return;
+ const a=two()?p-p%2:p;if(a!==pg){pg=a;drawAlbum()}
+}
+// trascinamento: diventa un giro pagina solo dopo 8 px in orizzontale, così un tocco apre ancora la carta
+let pd=null;
+$('out').addEventListener('pointerdown',e=>{if(!TURN&&e.isPrimary&&e.target.closest('#bk3'))pd={x:e.clientX,y:e.clientY,id:e.pointerId,left:!!e.target.closest('.sl')}});
+$('out').addEventListener('pointermove',e=>{
+ if(!pd||e.pointerId!==pd.id)return;
+ const dx=e.clientX-pd.x,dy=e.clientY-pd.y;
+ if(!TURN){
+  if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;            // ancora un tocco, o uno scroll verticale
+  const d=two()?(pd.left?-1:1):(dx<0?1:-1);
+  if(d*dx>0){pd=null;return}                                      // verso sbagliato per quella pagina
+  const t=startTurn(d);if(!t){pd=null;return}
+  const bk=$('bk3'),r=bk.getBoundingClientRect();
+  t.drag=true;t.spine=two()?r.left+r.width/2:r.left;t.top=r.top;t.h=r.height;t.x0=pd.x;
+  t.g=Math.max(.35,Math.min(1,Math.abs(pd.x-t.spine)/t.W));        // dove l'hai presa: frazione di pagina dal dorso
+  try{bk.setPointerCapture(e.pointerId)}catch(_){}run();
+ }
+ const t=TURN;if(!t||!t.drag)return;
+ t.gy=Math.min(1,Math.max(0,(e.clientY-t.top)/t.h));
+ // il punto preso sta a g·W dal dorso: dalla sua x si ricava l'angolo del bordo esterno
+ if(two()||t.d>0)t.T=-Math.acos(Math.max(-1,Math.min(1,(e.clientX-t.spine)/(t.g*t.W))))*180/Math.PI;
+ else t.T=-180+Math.max(0,Math.min(1,(e.clientX-t.x0)/t.W))*180;  // telefono, indietro: la pagina arriva da sinistra
+ flipAt=performance.now();
+});
+const dragEnd=e=>{if(!pd||e.pointerId!==pd.id)return;pd=null;if(TURN&&TURN.drag){releaseTurn();flipAt=performance.now()}};
+$('out').addEventListener('pointerup',dragEnd);$('out').addEventListener('pointercancel',dragEnd);
+wide.addEventListener('change',()=>{if(st.v==='album')render(true)});
+
+function render(keep){
+ if(!keep)pg=0;
  let rows=D.filter(ok);
  if(st.so==='pd')rows.sort((a,b)=>(b.p||0)-(a.p||0));
  else if(st.so==='pa')rows.sort((a,b)=>(a.p||0)-(b.p||0));
  else if(st.so==='nm')rows.sort((a,b)=>a.n.localeCompare(b.n,'it'));
  cur=rows;figs(rows);
  $('cnt').innerHTML=`<b>${rows.length}</b> di ${D.length} pezzi`;
- $('gold').hidden=st.v!=='binder'||!rows.some(x=>(x.p||0)>=TOP);
+ $('gold').hidden=st.v==='list'||!rows.some(x=>(x.p||0)>=TOP);
  {const n=[st.q,st.s,st.c,st.k].filter(Boolean).length;$('togn').textContent=n;$('togn').classList.toggle('on',n>0)}
  if(!rows.length){$('out').innerHTML='<p class="empty">Nessuna carta corrisponde ai filtri. Prova a togliere un filtro o a cercare un altro nome.</p>';return}
  // in ordine album si raggruppa per set (blocchi consecutivi), altrimenti un unico foglio
@@ -320,44 +683,126 @@ function render(){
  if(st.so==='album'){for(let i=0;i<rows.length;i++){const g=groups.at(-1);if(g&&g.s===rows[i].s)g.idx.push(i);else groups.push({s:rows[i].s,t:rows[i].sn,idx:[i]})}}
  else groups.push({t:{pd:'Dal più prezioso',pa:'Dal meno prezioso',nm:'In ordine di nome'}[st.so],idx:rows.map((_,i)=>i)});
  const sub=g=>{const a=g.idx.map(i=>rows[i]);return `${a.length} ${a.length===1?'carta':'carte'}, ${eur(sum(a,'p'))}`};
+ if(st.v==='album'){PAGES=paginate(groups);pg=Math.min(pg,PAGES.length-1);drawAlbum();return}
+ TURN=null;
  $('out').innerHTML=st.v==='list'
   ?`<div class="list">${groups.map(g=>`<div class="lgrp"><h2>${esc(g.t)}</h2><small>${sub(g)}</small></div>${g.idx.map(i=>row(rows[i],i)).join('')}`).join('')}</div>`
   :groups.map(g=>leaf(g.t,sub(g),g.idx.map(i=>pocket(rows[i],i)).join(''))).join('');
 }
 // immagini: compaiono quando sono arrivate (la miniatura dello sprite fa da segnaposto)
-document.addEventListener('load',e=>{if(e.target.matches?.('.pk img'))e.target.classList.add('ok')},true);
-$('out').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openViewer(+b.dataset.i)});
+document.addEventListener('load',e=>{if(e.target.matches?.('.pk img,.face img'))e.target.classList.add('ok')},true);
+$('out').addEventListener('click',e=>{
+ const t=e.target.closest('[data-turn]');if(t){turn(+t.dataset.turn);return}
+ if(performance.now()-flipAt<450)return;       // il trascinamento che ha appena girato pagina non apre una carta
+ const b=e.target.closest('[data-i]');if(b)openViewer(+b.dataset.i,b);
+});
+// frecce della tastiera: girano pagina quando la scheda è chiusa e non stai scrivendo
+document.addEventListener('keydown',e=>{
+ if(st.v!=='album'||dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,select,textarea'))return;
+ if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}else if(e.key==='ArrowRight'){e.preventDefault();turn(1)}
+});
 
 // ---------- visore ----------
 const dlg=$('vw'),c3=$('c3');
+let canFlip=true,closing=false;
+// immagine nuova: resta trasparente finché non è arrivata (sotto si vede la miniatura dello sprite)
+function setImg(im,src){im.classList.remove('ok');if(src)im.src=src;else im.removeAttribute('src');if(im.complete&&im.naturalWidth)im.classList.add('ok')}
+function setFlip(on,instant){
+ const f=$('flip');if(instant)f.classList.add('nf');
+ c3.classList.toggle('flipped',on);
+ $('vfront').setAttribute('aria-hidden',on);$('vbackf').setAttribute('aria-hidden',!on);
+ $('vflip').lastChild.textContent=on?'Mostra il front':'Mostra il back';
+ if(instant){f.offsetWidth;f.classList.remove('nf')}   // offsetWidth: applica subito lo stato senza animarlo
+}
+// la tasca della carta aperta resta vuota, come quando la sfili davvero
+function markOut(i){for(const p of $('out').querySelectorAll('.pk.fuori'))p.classList.remove('fuori');if(i>=0&&dlg.open)$('out').querySelector(`.pk[data-i="${i}"]`)?.classList.add('fuori')}
 function show(i){
  vi=i;const x=cur[i],c=COND[x.c]||['','',x.c];
- c3.classList.toggle('wide',x.k==='sealed');c3.classList.toggle('rare',RARE.test(x.note+' '+x.n));
- $('vimg').src=x.img||'';$('vimg').alt=x.n;
+ c3.classList.toggle('wide',x.k==='sealed');$('vfoil').style.cssText=foilStyle(x);
+ canFlip=x.k!=='sealed'||!!x.b;$('vflip').hidden=!canFlip;setFlip(false,true);
+ $('vfront').style.cssText=sprite(x);
+ setImg($('vimg'),x.f||x.img);$('vimg').alt=x.n;
+ setImg($('vback'),canFlip?x.b||BACK:'');$('vback').alt='Retro di '+x.n;
  $('vset').textContent=x.sn+(x.num!=='—'?', n. '+x.num:'');$('vwn').textContent=x.n;
  $('vval').textContent=eur(x.p);$('vrng').textContent=x.mn!=null?`tra ${eur(x.mn)} e ${eur(x.mx)}`:'senza valutazione';
- $('vdl').innerHTML=[['Condizione',x.c+', '+c[2]],['Lingua',x.l],['Edizione',x.e],['Valutata il',x.d],['Note',x.note]].filter(r=>r[1]&&r[1]!=='—').map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+ const foto=x.f&&x.b?'fronte e retro della mia copia':x.f?'fronte della mia copia':x.b?'retro della mia copia':'';
+ $('vdl').innerHTML=[['Condizione',x.c+', '+c[2]],['Lingua',x.l],['Edizione',x.e],['Valutata il',x.d],['Note',x.note],['Foto',foto]].filter(r=>r[1]&&r[1]!=='—').map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
  $('vpos').textContent=`${i+1} di ${cur.length}`;
  for(const id of ['vprev','vprev2'])$(id).disabled=i===0;
  for(const id of ['vnext','vnext2'])$(id).disabled=i===cur.length-1;
+ markOut(i);
 }
-function openViewer(i){show(i);if(!dlg.open)dlg.showModal()}
+// geometria del volo: dove sta la carta nella tasca rispetto a dove sta nella scheda
+function flight(pk){
+ const a=pk.querySelector('.art').getBoundingClientRect(),r1=c3.getBoundingClientRect();
+ return {s:a.width/r1.width,dx:a.left+a.width/2-(r1.left+r1.width/2),dy:a.top+a.height/2-(r1.top+r1.height/2),h:a.height};
+}
+function sleeve(pk){
+ const r=pk.getBoundingClientRect(),b=document.createElement('div');b.className='busta';
+ Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ dlg.append(b);return b;
+}
+const at=(f,up)=>`translate(${f.dx}px,${f.dy-f.h*up}px) scale(${f.s})`;
+// apertura: la carta sale fuori dalla bustina per due terzi, poi vola al centro mentre la bustina sparisce
+function openViewer(i,pk){
+ show(i);closing=false;dlg.classList.remove('closing');
+ if(!dlg.open){dlg.classList.add('opening');dlg.showModal();markOut(i);setTimeout(()=>dlg.classList.remove('opening'),900)}
+ if(!pk||c3.classList.contains('wide'))return;
+ const f=flight(pk),b=sleeve(pk),T=780;
+ c3.animate([{transform:at(f,0),easing:'cubic-bezier(.3,0,.45,1)'},{transform:at(f,.7),offset:.38,easing:'cubic-bezier(.2,.75,.25,1)'},{transform:'none'}],{duration:T});
+ b.animate([{opacity:1},{opacity:1,offset:.38},{opacity:0,offset:.62},{opacity:0}],{duration:T}).finished.then(()=>b.remove());
+}
+// chiusura: la carta torna nella sua tasca (nel binder prima si va alla pagina giusta), poi il dialog si chiude
+async function closeViewer(){
+ if(!dlg.open||closing)return;
+ if(st.v==='album')goToCard(vi);
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));   // il binder ha cambiato pagina: aspetta il disegno
+ const pk=$('out').querySelector(`.pk[data-i="${vi}"]`);
+ if(pk&&pk.getBoundingClientRect().width&&!c3.classList.contains('wide')){
+  closing=true;pk.classList.add('fuori');
+  const r=pk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)pk.scrollIntoView({block:'center'});
+  setFlip(false);dlg.classList.add('closing');
+  const f=flight(pk),b=sleeve(pk),T=620;
+  b.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.6},{opacity:1}],{duration:T,fill:'forwards'});
+  const a=c3.animate([{transform:'none',easing:'cubic-bezier(.5,0,.75,.4)'},{transform:at(f,.7),offset:.62,easing:'cubic-bezier(.3,0,.5,1)'},{transform:at(f,0)}],{duration:T,fill:'forwards'});
+  await a.finished;dlg.close();a.cancel();b.remove();
+ }else dlg.close();
+}
+dlg.addEventListener('close',()=>{closing=false;dlg.classList.remove('closing','opening');markOut(-1);for(const b of dlg.querySelectorAll('.busta'))b.remove()});
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeViewer()});   // Esc: anche lui rimette la carta nella tasca
+$('vflip').addEventListener('click',()=>setFlip(!c3.classList.contains('flipped')));
 const step=d=>{const n=vi+d;if(n>=0&&n<cur.length)show(n)};
 for(const [id,d] of [['vprev',-1],['vprev2',-1],['vnext',1],['vnext2',1]])$(id).addEventListener('click',()=>step(d));
-$('vx').addEventListener('click',()=>dlg.close());
+$('vx').addEventListener('click',closeViewer);
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
-dlg.addEventListener('click',e=>{if(e.target.classList.contains('vw')||e.target===dlg)dlg.close()});
-// effetto olografico: segue il puntatore sulla carta
-const tilt=(px,py)=>{c3.style.setProperty('--px',px);c3.style.setProperty('--py',py)};
-$('stage').addEventListener('pointermove',e=>{const r=c3.getBoundingClientRect();tilt(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))});
-$('stage').addEventListener('pointerleave',()=>tilt(.5,.5));
-dlg.addEventListener('close',()=>tilt(.5,.5));
+dlg.addEventListener('click',e=>{if(e.target.classList.contains('vw')||e.target===dlg)closeViewer()});
+// inclinazione "alla Pokémon Pocket": solo mentre tieni premuto (dito o clic). Il punto premuto va indietro di pochi
+// gradi e il riflesso olografico e la luce lo seguono; appena lasci, la carta torna dritta con un piccolo rimbalzo.
+// Un tocco breve senza trascinare invece gira la carta.
+const tilt=(px,py)=>{c3.style.setProperty('--px',px);c3.style.setProperty('--py',py);c3.style.setProperty('--m',Math.min(1,Math.hypot(px-.5,py-.5)*2.2).toFixed(3))};
+const where=e=>{const r=c3.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+let hold=null;
+c3.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button>0)return;
+ hold={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp};
+ try{c3.setPointerCapture(e.pointerId)}catch(_){}
+ c3.classList.add('held');tilt(...where(e));e.preventDefault();
+});
+c3.addEventListener('pointermove',e=>{if(hold&&e.pointerId===hold.id)tilt(...where(e))});
+const letGo=e=>{
+ if(!hold||e.pointerId!==hold.id)return;
+ const tap=e.type==='pointerup'&&e.timeStamp-hold.t<250&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<8;
+ hold=null;c3.classList.remove('held');tilt(.5,.5);
+ if(tap&&canFlip)setFlip(!c3.classList.contains('flipped'));
+};
+for(const t of ['pointerup','pointercancel','lostpointercapture'])c3.addEventListener(t,letGo);
+dlg.addEventListener('close',()=>{hold=null;c3.classList.remove('held');tilt(.5,.5)});
 
 // ---------- comandi ----------
 $('q').addEventListener('input',e=>{st.q=e.target.value.trim();save();render()});
 for(const [id,k] of [['fs','s'],['fc','c'],['so','so']])$(id).addEventListener('change',e=>{st[k]=e.target.value;save();render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.k=b.dataset.k;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);save();render()});
-$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.v=b.dataset.v;for(const c of $('views').children)c.setAttribute('aria-pressed',c===b);save();render()});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.v=b.dataset.v;for(const c of $('views').children)c.setAttribute('aria-pressed',c===b);save();render(true)});
 
 let upd='';
 fetch('data.json').then(r=>r.json()).then(d=>{

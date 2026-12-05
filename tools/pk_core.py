@@ -269,6 +269,46 @@ def insert_pos(d, code, num):
     return before[-1] + 1 if before else same[0]
 
 
+PHOTO_DIR = REPO / 'foto'
+MAX_PHOTO = 12 * 1024 * 1024     # byte della foto ricevuta (il modulo la manda già ridotta, ~100 KB)
+
+
+def save_photo(card_id, side, raw):
+    """Foto personale di una carta: side 'f' (fronte) o 'b' (retro). Salva foto/<id>-<side>.jpg e il campo in data.json.
+
+    La foto viene sempre ricodificata: larghezza massima IMG_W come le immagini HD, orientamento corretto,
+    nessun dato EXIF (le foto da telefono contengono spesso la posizione GPS e il repo è pubblico).
+    """
+    if side not in ('f', 'b'):
+        raise ValueError('lato non valido: serve f (fronte) o b (retro)')
+    if not isinstance(card_id, int) or isinstance(card_id, bool):
+        raise ValueError('id carta non valido')
+    if not raw or len(raw) > MAX_PHOTO:
+        raise ValueError('foto vuota o troppo grande')
+    try:
+        im = Image.open(io.BytesIO(raw))
+    except Image.UnidentifiedImageError:
+        raise ValueError('il file non è una foto leggibile') from None
+    if im.format not in ('PNG', 'JPEG', 'WEBP'):
+        raise ValueError(f'formato non supportato: {im.format}. Serve JPG, PNG o WEBP')
+    im = ImageOps.exif_transpose(im).convert('RGB')
+    if im.width > IMG_W:
+        im = im.resize((IMG_W, round(im.height * IMG_W / im.width)), Image.LANCZOS)
+    rel = f'foto/{card_id}-{side}.jpg'
+    with _lock:
+        d = load_data()
+        e = next((x for x in d if x['id'] == card_id), None)
+        if e is None:
+            raise ValueError(f'carta {card_id} non trovata')
+        PHOTO_DIR.mkdir(exist_ok=True)
+        tmp = REPO / (rel + '.tmp')
+        im.save(tmp, format='JPEG', quality=85, optimize=True, progressive=True)
+        os.replace(tmp, REPO / rel)
+        e[side] = rel
+        save_data(d)
+    return e
+
+
 def add_card(api_id, f):
     """Aggiunge una carta. f: n, num, note, c, l, e, mn, mx, p (tutti facoltativi). Restituisce la voce."""
     if not API_ID.match(str(api_id)):

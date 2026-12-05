@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foto delle carte · Collezione</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<script>/* tema subito, prima del disegno: evita il lampo chiaro */try{document.documentElement.dataset.theme=localStorage.getItem('pkm-tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<style>
+/* IDEA   come il modulo di inserimento: a sinistra scegli la carta, a destra le due bustine, fronte e retro
+   COLORE e TIPO identici a entry.html (stessa banda, stesso tema chiaro/scuro) */
+:root{
+ --blu:#2a75bb;--ink:#1d2c5e;--giallo:#ffcb05;--pagina:#eef4fb;--tasca:#fff;--riga:#c3d8ef;--sub:#55618a;--navy:#1d2c5e;
+ --sleeve:rgba(255,255,255,.55);--okbg:#dff3e5;--okfg:#0f4d24;--errbg:#fde4dc;--errfg:#7d1b04;
+ --display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--text:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+ color-scheme:light;
+}
+:root[data-theme=dark]{
+ --blu:#7fb6ff;--ink:#e8eefc;--pagina:#0b1330;--tasca:#121c42;--riga:#2a3a72;--sub:#a9b6dd;
+ --sleeve:rgba(255,255,255,.04);--okbg:#123d24;--okfg:#bff0cf;--errbg:#4a1608;--errfg:#ffd2c4;color-scheme:dark;
+}
+:root[data-theme=dark] .band{background:linear-gradient(140deg,#0e1838,#26347a)}
+:root[data-theme=dark] .btn{background:var(--giallo);color:var(--navy)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--pagina);color:var(--ink);font:16px/1.5 var(--text)}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.band{background:var(--blu);border-bottom:6px solid var(--giallo);color:#fff}
+.band .in{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.band img{height:46px;width:auto;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.band h1{font:700 30px/1.05 var(--display);letter-spacing:-.02em;margin:0;flex:1}
+.band a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--giallo);padding-bottom:1px;white-space:nowrap}
+.mode{flex:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.mode img{width:44px;height:44px;display:block}.mode .moon{display:none}
+:root[data-theme=dark] .mode .sun{display:none}:root[data-theme=dark] .mode .moon{display:block}
+
+.page{max-width:1080px;margin:0 auto;padding:28px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;align-items:start}
+h2{font:650 19px/1.2 var(--display);margin:0 0 12px}
+.hint{margin:0;color:var(--sub);font-size:14.5px}
+input[type=search]{font:17px var(--text);color:var(--ink);background:var(--tasca);border:2px solid var(--riga);border-radius:10px;min-height:50px;padding:0 14px;width:100%}
+input[type=search]:focus{border-color:var(--blu);outline:3px solid var(--giallo);outline-offset:0}
+.chk{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-weight:600;font-size:14.5px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blu)}
+.res{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.res button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 12px 6px 6px;border-radius:10px;background:var(--tasca);border:2px solid transparent;cursor:pointer}
+.res button:hover{border-color:var(--riga)}
+.res button:focus-visible{outline:3px solid var(--giallo)}
+.res button[aria-current=true]{border-color:var(--blu)}
+.th{width:40px;height:56px;border-radius:4px;background-size:1000% 500%;background-repeat:no-repeat;background-color:var(--pagina)}
+.res b{display:block;font-weight:650;line-height:1.25}
+.res small{color:var(--sub);font-size:13.5px}
+.has{display:flex;gap:4px}
+.has i{font:700 12px/22px var(--display);font-style:normal;width:24px;text-align:center;border-radius:6px;background:var(--pagina);color:var(--sub)}
+.has i.on{background:var(--blu);color:#fff}
+
+.side{position:sticky;top:24px;display:grid;gap:16px}
+.who{margin:0;font:700 21px/1.2 var(--display)}
+.who small{display:block;font:400 14.5px var(--text);color:var(--sub);margin-top:2px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slot{margin:0;display:grid;gap:8px;justify-items:start}
+.drop{position:relative;width:100%;aspect-ratio:63/88;border-radius:12px;padding:8px;background:var(--sleeve);border:2px dashed var(--riga);transition:border-color .15s,background .15s}
+.drop img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.drop.over{border-color:var(--blu);border-style:solid;background:var(--tasca)}
+.drop.busy::after{content:"Carico…";position:absolute;inset:8px;border-radius:7px;display:grid;place-items:center;background:rgba(11,19,48,.6);color:#fff;font-weight:650}
+.slot b{font:650 16px var(--display)}
+.slot span{color:var(--sub);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:var(--navy);color:var(--giallo);font:650 15px var(--display);cursor:pointer}
+.btn:focus-within{outline:3px solid var(--giallo);outline-offset:2px}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.slot[aria-disabled=true] .btn{opacity:.4;pointer-events:none}
+.status{margin:0;padding:12px 14px;border-radius:10px;font-size:15px}
+.status:empty{display:none}
+.status.ok{background:var(--okbg);color:var(--okfg)}.status.err{background:var(--errbg);color:var(--errfg)}.status.info{background:var(--tasca);color:var(--sub)}
+@media (max-width:900px){.page{grid-template-columns:1fr}.side{position:static;order:-1}.band h1{font-size:24px}.band img{height:36px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <img src="../deco/dclogo.png" alt="" width="66" height="46">
+ <h1>Foto delle carte</h1>
+ <a href="entry.html">Aggiungi una carta</a>
+ <a href="../" target="_blank" rel="noopener">Apri la collezione</a>
+ <button class="mode" id="mode" type="button" aria-label="Passa al tema scuro"><img class="sun" src="../deco/pokeball.png" alt=""><img class="moon" src="../deco/ultraball.png" alt=""></button>
+</div></header>
+
+<main class="page">
+ <section aria-labelledby="h1">
+  <h2 id="h1">Quale carta</h2>
+  <input id="q" type="search" placeholder="Nome, set o numero" aria-label="Cerca nella collezione" autocomplete="off" spellcheck="false">
+  <label class="chk"><input type="checkbox" id="nof"> Solo carte senza foto</label>
+  <p class="hint" id="cnt">Carico la collezione…</p>
+  <ul class="res" id="res"></ul>
+ </section>
+
+ <aside class="side" aria-label="Foto della carta scelta">
+  <p class="who" id="who">Scegli una carta dall'elenco</p>
+  <div class="slots">
+   <figure class="slot" data-side="f" aria-disabled="true">
+    <div class="drop"><img alt=""></div>
+    <figcaption><b>Fronte</b><br><span></span></figcaption>
+    <label class="btn">Scegli la foto…<input type="file" accept="image/jpeg,image/png,image/webp"></label>
+   </figure>
+   <figure class="slot" data-side="b" aria-disabled="true">
+    <div class="drop"><img alt=""></div>
+    <figcaption><b>Retro</b><br><span></span></figcaption>
+    <label class="btn">Scegli la foto…<input type="file" accept="image/jpeg,image/png,image/webp"></label>
+   </figure>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p class="hint">Puoi anche trascinare la foto sulla bustina. Ritagliala prima sul bordo della carta (basta l'app Foto): qui viene ridotta a 600 px e perde i dati della fotocamera, posizione compresa. Per vederla online servono commit e push.</p>
+ </aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const sprite=x=>x.t?`background-image:url(../sp/${x.t[0]}.jpg);background-position:${x.t[1]/9*100}% ${x.t[2]/4*100}%`:'';
+const BACK='deco/retro.jpg',W=600;
+let D=[],sel=null;
+const status=(t,k='info')=>{$('status').textContent=t;$('status').className='status '+k};
+
+const setMode=m=>{document.documentElement.dataset.theme=m;$('mode').setAttribute('aria-label',m==='dark'?'Passa al tema chiaro':'Passa al tema scuro');try{localStorage.setItem('pkm-tema',m)}catch(e){}};
+setMode(document.documentElement.dataset.theme||'light');
+$('mode').addEventListener('click',()=>setMode(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+// ---------- elenco ----------
+function list(){
+ const words=norm($('q').value).trim().split(/\s+/).filter(Boolean),only=$('nof').checked;
+ const rows=D.filter(x=>(!only||!x.f||!x.b)&&words.every(w=>norm(`${x.n} ${x.sn} ${x.s} ${x.num}`).includes(w)));
+ $('cnt').textContent=`${rows.length} ${rows.length===1?'carta':'carte'}${rows.length>60?', mostro le prime 60: restringi la ricerca':''}`;
+ $('res').innerHTML=rows.slice(0,60).map(x=>`<li><button type="button" data-id="${x.id}" aria-current="${sel?.id===x.id}"><span class="th" style="${sprite(x)}"></span><span><b>${esc(x.n)}</b><small>${esc(x.sn)}${x.num!=='—'?', '+esc(x.num):''} · ${esc(x.c)}${x.note?' · '+esc(x.note):''}</small></span><span class="has" aria-label="${x.f?'con':'senza'} fronte, ${x.b?'con':'senza'} retro"><i class="${x.f?'on':''}">F</i><i class="${x.b?'on':''}">R</i></span></button></li>`).join('');
+}
+$('q').addEventListener('input',list);$('nof').addEventListener('change',list);
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)pick(+b.dataset.id)});
+
+// ---------- carta scelta ----------
+const slots=[...document.querySelectorAll('.slot')];
+function paint(slot,bust){
+ const s=slot.dataset.side,own=sel[s],src=own||(s==='f'?sel.img:BACK);
+ slot.querySelector('img').src=src?'../'+src+(bust?'?v='+Date.now():''):'';
+ slot.querySelector('img').alt=(s==='f'?'Fronte di ':'Retro di ')+sel.n;
+ slot.querySelector('span').textContent=own?'Foto tua: caricane un\'altra per sostituirla':s==='f'?'Immagine dall\'archivio pokemontcg.io':'Retro comune a tutte le carte';
+}
+function pick(id){
+ sel=D.find(x=>x.id===id);if(!sel)return;
+ $('who').innerHTML=`${esc(sel.n)}<small>${esc(sel.sn)}${sel.num!=='—'?', n. '+esc(sel.num):''} · ${esc(sel.c)} · scheda ${sel.id}</small>`;
+ for(const s of slots){s.setAttribute('aria-disabled','false');paint(s)}
+ status('');list();
+}
+
+// riduzione nel browser: canvas a 600 px di larghezza. Il canvas non copia i dati EXIF, e il server ricodifica comunque.
+async function shrink(file){
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error('Serve una foto JPG, PNG o WEBP. Le foto HEIC dell\'iPhone vanno prima esportate in JPG.');
+ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+ const w=Math.min(W,bmp.width),h=Math.round(bmp.height*w/bmp.width),cv=document.createElement('canvas');
+ cv.width=w;cv.height=h;const g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,w,h);bmp.close?.();
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+ const url=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>ko(fr.error);fr.readAsDataURL(blob)});
+ return url.slice(url.indexOf(',')+1);
+}
+async function upload(slot,file){
+ if(!sel||!file)return;
+ const s=slot.dataset.side,drop=slot.querySelector('.drop'),x=sel;
+ drop.classList.add('busy');status('Riduco e salvo la foto…');
+ try{
+  const data=await shrink(file);
+  const r=await fetch('/api/photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:x.id,side:s,data})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);
+  x.f=j.f||undefined;x.b=j.b||undefined;
+  if(sel===x)paint(slot,true);
+  status(`Salvato il ${s==='f'?'fronte':'retro'} di ${x.n}.`,'ok');list();
+ }catch(e){status(e.message,'err')}
+ finally{drop.classList.remove('busy')}
+}
+for(const slot of slots){
+ const inp=slot.querySelector('input'),drop=slot.querySelector('.drop');
+ inp.addEventListener('change',()=>{upload(slot,inp.files[0]);inp.value=''});
+ drop.addEventListener('dragover',e=>{if(!sel)return;e.preventDefault();drop.classList.add('over')});
+ drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');upload(slot,e.dataTransfer.files[0])});
+}
+// una foto lasciata fuori dalla bustina non deve far aprire il file al browser
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
+
+fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;list();$('q').focus()})
+ .catch(()=>{$('cnt').textContent='Non riesco a leggere data.json: apri questa pagina da avvia_inserimento.cmd.'});
+}
+</script>
+</body>
+</html>
