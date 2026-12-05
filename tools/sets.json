@@ -1,0 +1,1385 @@
+{
+ "DLR": {
+  "sn": "Delta Reign",
+  "api": [
+   "me6"
+  ],
+  "k": "modern",
+  "data": "2026/11/06"
+ },
+ "30C": {
+  "sn": "30th Celebration",
+  "api": [
+   "me55",
+   "me55c"
+  ],
+  "k": "modern",
+  "data": "2026/09/16"
+ },
+ "PBL": {
+  "sn": "Pitch Black",
+  "api": [
+   "me5"
+  ],
+  "k": "modern",
+  "data": "2026/07/17"
+ },
+ "CRI": {
+  "sn": "Chaos Rising",
+  "api": [
+   "me4"
+  ],
+  "k": "modern",
+  "data": "2026/05/22"
+ },
+ "POR": {
+  "sn": "Perfect Order",
+  "api": [
+   "me3"
+  ],
+  "k": "modern",
+  "data": "2026/03/27"
+ },
+ "ASC": {
+  "sn": "Ascended Heroes",
+  "api": [
+   "me2pt5"
+  ],
+  "k": "modern",
+  "data": "2026/01/30"
+ },
+ "PFL": {
+  "sn": "Phantasmal Flames",
+  "api": [
+   "me2"
+  ],
+  "k": "modern",
+  "data": "2025/11/14"
+ },
+ "MEG": {
+  "sn": "Mega Evolution",
+  "api": [
+   "me1"
+  ],
+  "k": "modern",
+  "data": "2025/09/26"
+ },
+ "BLK": {
+  "sn": "Black Bolt",
+  "api": [
+   "zsv10pt5"
+  ],
+  "k": "modern",
+  "data": "2025/07/18"
+ },
+ "WHT": {
+  "sn": "White Flare",
+  "api": [
+   "rsv10pt5"
+  ],
+  "k": "modern",
+  "data": "2025/07/18"
+ },
+ "DRI": {
+  "sn": "Destined Rivals",
+  "api": [
+   "sv10"
+  ],
+  "k": "modern",
+  "data": "2025/05/30"
+ },
+ "JTG": {
+  "sn": "Journey Together",
+  "api": [
+   "sv9"
+  ],
+  "k": "modern",
+  "data": "2025/03/28"
+ },
+ "PRE": {
+  "sn": "Prismatic Evolutions",
+  "api": [
+   "sv8pt5"
+  ],
+  "k": "modern",
+  "data": "2025/01/17"
+ },
+ "SSP": {
+  "sn": "Surging Sparks",
+  "api": [
+   "sv8"
+  ],
+  "k": "modern",
+  "data": "2024/11/08"
+ },
+ "SCR": {
+  "sn": "Stellar Crown",
+  "api": [
+   "sv7"
+  ],
+  "k": "modern",
+  "data": "2024/09/13"
+ },
+ "SFA": {
+  "sn": "Shrouded Fable",
+  "api": [
+   "sv6pt5"
+  ],
+  "k": "modern",
+  "data": "2024/08/02"
+ },
+ "TWM": {
+  "sn": "Twilight Masquerade",
+  "api": [
+   "sv6"
+  ],
+  "k": "modern",
+  "data": "2024/05/24"
+ },
+ "TEF": {
+  "sn": "Temporal Forces",
+  "api": [
+   "sv5"
+  ],
+  "k": "modern",
+  "data": "2024/03/22"
+ },
+ "PAF": {
+  "sn": "Paldean Fates",
+  "api": [
+   "sv4pt5"
+  ],
+  "k": "modern",
+  "data": "2024/01/26"
+ },
+ "PAR": {
+  "sn": "Paradox Rift",
+  "api": [
+   "sv4"
+  ],
+  "k": "modern",
+  "data": "2023/11/03"
+ },
+ "MEW": {
+  "sn": "151",
+  "api": [
+   "sv3pt5"
+  ],
+  "k": "modern",
+  "data": "2023/09/22"
+ },
+ "OBF": {
+  "sn": "Obsidian Flames",
+  "api": [
+   "sv3"
+  ],
+  "k": "modern",
+  "data": "2023/08/11"
+ },
+ "PAL": {
+  "sn": "Paldea Evolved",
+  "api": [
+   "sv2"
+  ],
+  "k": "modern",
+  "data": "2023/06/09"
+ },
+ "SVI": {
+  "sn": "Scarlet & Violet",
+  "api": [
+   "sv1"
+  ],
+  "k": "modern",
+  "data": "2023/03/31"
+ },
+ "SVE": {
+  "sn": "Scarlet & Violet Energies",
+  "api": [
+   "sve"
+  ],
+  "k": "modern",
+  "data": "2023/03/31"
+ },
+ "CRZ": {
+  "sn": "Crown Zenith",
+  "api": [
+   "swsh12pt5gg",
+   "swsh12pt5"
+  ],
+  "k": "modern",
+  "data": "2023/01/20"
+ },
+ "SVP": {
+  "sn": "Promo SV",
+  "api": [
+   "svp"
+  ],
+  "k": "modern",
+  "data": "2023/01/01"
+ },
+ "SIT": {
+  "sn": "Silver Tempest",
+  "api": [
+   "swsh12",
+   "swsh12tg"
+  ],
+  "k": "modern",
+  "data": "2022/11/11"
+ },
+ "LOR": {
+  "sn": "Lost Origin",
+  "api": [
+   "swsh11tg",
+   "swsh11"
+  ],
+  "k": "modern",
+  "data": "2022/09/09"
+ },
+ "mcd22": {
+  "sn": "McDonald's Collection 2022",
+  "api": [
+   "mcd22"
+  ],
+  "k": "modern",
+  "data": "2022/08/03"
+ },
+ "PGO": {
+  "sn": "Pokémon GO",
+  "api": [
+   "pgo"
+  ],
+  "k": "modern",
+  "data": "2022/07/01"
+ },
+ "ASR": {
+  "sn": "Astral Radiance",
+  "api": [
+   "swsh10tg",
+   "swsh10"
+  ],
+  "k": "modern",
+  "data": "2022/05/27"
+ },
+ "BRS": {
+  "sn": "Brilliant Stars",
+  "api": [
+   "swsh9",
+   "swsh9tg"
+  ],
+  "k": "modern",
+  "data": "2022/02/25"
+ },
+ "FST": {
+  "sn": "Fusion Strike",
+  "api": [
+   "swsh8"
+  ],
+  "k": "modern",
+  "data": "2021/11/12"
+ },
+ "CEL": {
+  "sn": "Celebrations",
+  "api": [
+   "cel25c",
+   "cel25"
+  ],
+  "k": "modern",
+  "data": "2021/10/08"
+ },
+ "EVS": {
+  "sn": "Evolving Skies",
+  "api": [
+   "swsh7"
+  ],
+  "k": "modern",
+  "data": "2021/08/27"
+ },
+ "CRE": {
+  "sn": "Chilling Reign",
+  "api": [
+   "swsh6"
+  ],
+  "k": "modern",
+  "data": "2021/06/18"
+ },
+ "BST": {
+  "sn": "Battle Styles",
+  "api": [
+   "swsh5"
+  ],
+  "k": "modern",
+  "data": "2021/03/19"
+ },
+ "SHF": {
+  "sn": "Shining Fates",
+  "api": [
+   "swsh45sv",
+   "swsh45"
+  ],
+  "k": "modern",
+  "data": "2021/02/19"
+ },
+ "mcd21": {
+  "sn": "McDonald's Collection 2021",
+  "api": [
+   "mcd21"
+  ],
+  "k": "modern",
+  "data": "2021/02/09"
+ },
+ "VIV": {
+  "sn": "Vivid Voltage",
+  "api": [
+   "swsh4"
+  ],
+  "k": "modern",
+  "data": "2020/11/13"
+ },
+ "CPA": {
+  "sn": "Champion's Path",
+  "api": [
+   "swsh35"
+  ],
+  "k": "modern",
+  "data": "2020/09/25"
+ },
+ "FUT20": {
+  "sn": "Pokémon Futsal Collection",
+  "api": [
+   "fut20"
+  ],
+  "k": "modern",
+  "data": "2020/09/11"
+ },
+ "DAA": {
+  "sn": "Darkness Ablaze",
+  "api": [
+   "swsh3"
+  ],
+  "k": "modern",
+  "data": "2020/08/14"
+ },
+ "RCL": {
+  "sn": "Rebel Clash",
+  "api": [
+   "swsh2"
+  ],
+  "k": "modern",
+  "data": "2020/05/01"
+ },
+ "SSH": {
+  "sn": "Sword & Shield",
+  "api": [
+   "swsh1"
+  ],
+  "k": "modern",
+  "data": "2020/02/07"
+ },
+ "SWSH": {
+  "sn": "Promo SWSH",
+  "api": [
+   "swshp"
+  ],
+  "k": "modern",
+  "data": "2019/11/15"
+ },
+ "CEC": {
+  "sn": "Cosmic Eclipse",
+  "api": [
+   "sm12"
+  ],
+  "k": "modern",
+  "data": "2019/11/01"
+ },
+ "mcd19": {
+  "sn": "McDonald's Collection 2019",
+  "api": [
+   "mcd19"
+  ],
+  "k": "modern",
+  "data": "2019/10/15"
+ },
+ "HIF": {
+  "sn": "Hidden Fates",
+  "api": [
+   "sm115",
+   "sma"
+  ],
+  "k": "modern",
+  "data": "2019/08/23"
+ },
+ "UNM": {
+  "sn": "Unified Minds",
+  "api": [
+   "sm11"
+  ],
+  "k": "modern",
+  "data": "2019/08/02"
+ },
+ "UNB": {
+  "sn": "Unbroken Bonds",
+  "api": [
+   "sm10"
+  ],
+  "k": "modern",
+  "data": "2019/05/03"
+ },
+ "DET": {
+  "sn": "Detective Pikachu",
+  "api": [
+   "det1"
+  ],
+  "k": "modern",
+  "data": "2019/04/05"
+ },
+ "TEU": {
+  "sn": "Team Up",
+  "api": [
+   "sm9"
+  ],
+  "k": "modern",
+  "data": "2019/02/01"
+ },
+ "LOT": {
+  "sn": "Lost Thunder",
+  "api": [
+   "sm8"
+  ],
+  "k": "modern",
+  "data": "2018/11/02"
+ },
+ "mcd18": {
+  "sn": "McDonald's Collection 2018",
+  "api": [
+   "mcd18"
+  ],
+  "k": "modern",
+  "data": "2018/10/16"
+ },
+ "DRM": {
+  "sn": "Dragon Majesty",
+  "api": [
+   "sm75"
+  ],
+  "k": "modern",
+  "data": "2018/09/07"
+ },
+ "CES": {
+  "sn": "Celestial Storm",
+  "api": [
+   "sm7"
+  ],
+  "k": "modern",
+  "data": "2018/08/03"
+ },
+ "FLI": {
+  "sn": "Forbidden Light",
+  "api": [
+   "sm6"
+  ],
+  "k": "modern",
+  "data": "2018/05/04"
+ },
+ "UPR": {
+  "sn": "Ultra Prism",
+  "api": [
+   "sm5"
+  ],
+  "k": "modern",
+  "data": "2018/02/02"
+ },
+ "mcd17": {
+  "sn": "McDonald's Collection 2017",
+  "api": [
+   "mcd17"
+  ],
+  "k": "modern",
+  "data": "2017/11/07"
+ },
+ "CIN": {
+  "sn": "Crimson Invasion",
+  "api": [
+   "sm4"
+  ],
+  "k": "modern",
+  "data": "2017/11/03"
+ },
+ "SLG": {
+  "sn": "Shining Legends",
+  "api": [
+   "sm35"
+  ],
+  "k": "modern",
+  "data": "2017/10/06"
+ },
+ "BUS": {
+  "sn": "Burning Shadows",
+  "api": [
+   "sm3"
+  ],
+  "k": "modern",
+  "data": "2017/08/05"
+ },
+ "GRI": {
+  "sn": "Guardians Rising",
+  "api": [
+   "sm2"
+  ],
+  "k": "modern",
+  "data": "2017/05/05"
+ },
+ "SUM": {
+  "sn": "Sun & Moon",
+  "api": [
+   "sm1"
+  ],
+  "k": "modern",
+  "data": "2017/02/03"
+ },
+ "PR-SM": {
+  "sn": "SM Black Star Promos",
+  "api": [
+   "smp"
+  ],
+  "k": "modern",
+  "data": "2017/02/03"
+ },
+ "EVO": {
+  "sn": "Evolutions",
+  "api": [
+   "xy12"
+  ],
+  "k": "modern",
+  "data": "2016/11/02"
+ },
+ "mcd16": {
+  "sn": "McDonald's Collection 2016",
+  "api": [
+   "mcd16"
+  ],
+  "k": "modern",
+  "data": "2016/08/19"
+ },
+ "STS": {
+  "sn": "Steam Siege",
+  "api": [
+   "xy11"
+  ],
+  "k": "modern",
+  "data": "2016/08/03"
+ },
+ "FCO": {
+  "sn": "Fates Collide",
+  "api": [
+   "xy10"
+  ],
+  "k": "modern",
+  "data": "2016/05/02"
+ },
+ "GEN": {
+  "sn": "Generations",
+  "api": [
+   "g1"
+  ],
+  "k": "modern",
+  "data": "2016/02/22"
+ },
+ "BKP": {
+  "sn": "BREAKpoint",
+  "api": [
+   "xy9"
+  ],
+  "k": "modern",
+  "data": "2016/02/03"
+ },
+ "mcd15": {
+  "sn": "McDonald's Collection 2015",
+  "api": [
+   "mcd15"
+  ],
+  "k": "modern",
+  "data": "2015/11/27"
+ },
+ "BKT": {
+  "sn": "BREAKthrough",
+  "api": [
+   "xy8"
+  ],
+  "k": "modern",
+  "data": "2015/11/04"
+ },
+ "AOR": {
+  "sn": "Ancient Origins",
+  "api": [
+   "xy7"
+  ],
+  "k": "modern",
+  "data": "2015/08/12"
+ },
+ "ROS": {
+  "sn": "Roaring Skies",
+  "api": [
+   "xy6"
+  ],
+  "k": "modern",
+  "data": "2015/05/06"
+ },
+ "DCR": {
+  "sn": "Double Crisis",
+  "api": [
+   "dc1"
+  ],
+  "k": "modern",
+  "data": "2015/03/25"
+ },
+ "PRC": {
+  "sn": "Primal Clash",
+  "api": [
+   "xy5"
+  ],
+  "k": "modern",
+  "data": "2015/02/04"
+ },
+ "PHF": {
+  "sn": "Phantom Forces",
+  "api": [
+   "xy4"
+  ],
+  "k": "modern",
+  "data": "2014/11/05"
+ },
+ "FFI": {
+  "sn": "Furious Fists",
+  "api": [
+   "xy3"
+  ],
+  "k": "modern",
+  "data": "2014/08/13"
+ },
+ "mcd14": {
+  "sn": "McDonald's Collection 2014",
+  "api": [
+   "mcd14"
+  ],
+  "k": "modern",
+  "data": "2014/05/23"
+ },
+ "FLF": {
+  "sn": "Flashfire",
+  "api": [
+   "xy2"
+  ],
+  "k": "modern",
+  "data": "2014/05/07"
+ },
+ "XY": {
+  "sn": "XY",
+  "api": [
+   "xy1"
+  ],
+  "k": "modern",
+  "data": "2014/02/05"
+ },
+ "KSS": {
+  "sn": "Kalos Starter Set",
+  "api": [
+   "xy0"
+  ],
+  "k": "modern",
+  "data": "2013/11/08"
+ },
+ "LTR": {
+  "sn": "Legendary Treasures",
+  "api": [
+   "bw11"
+  ],
+  "k": "modern",
+  "data": "2013/11/06"
+ },
+ "PR-XY": {
+  "sn": "XY Black Star Promos",
+  "api": [
+   "xyp"
+  ],
+  "k": "modern",
+  "data": "2013/10/12"
+ },
+ "PLB": {
+  "sn": "Plasma Blast",
+  "api": [
+   "bw10"
+  ],
+  "k": "modern",
+  "data": "2013/08/14"
+ },
+ "PLF": {
+  "sn": "Plasma Freeze",
+  "api": [
+   "bw9"
+  ],
+  "k": "modern",
+  "data": "2013/05/08"
+ },
+ "PLS": {
+  "sn": "Plasma Storm",
+  "api": [
+   "bw8"
+  ],
+  "k": "modern",
+  "data": "2013/02/06"
+ },
+ "BCR": {
+  "sn": "Boundaries Crossed",
+  "api": [
+   "bw7"
+  ],
+  "k": "modern",
+  "data": "2012/11/07"
+ },
+ "DRV": {
+  "sn": "Dragon Vault",
+  "api": [
+   "dv1"
+  ],
+  "k": "modern",
+  "data": "2012/10/05"
+ },
+ "DRX": {
+  "sn": "Dragons Exalted",
+  "api": [
+   "bw6"
+  ],
+  "k": "modern",
+  "data": "2012/08/15"
+ },
+ "mcd12": {
+  "sn": "McDonald's Collection 2012",
+  "api": [
+   "mcd12"
+  ],
+  "k": "modern",
+  "data": "2012/06/15"
+ },
+ "DEX": {
+  "sn": "Dark Explorers",
+  "api": [
+   "bw5"
+  ],
+  "k": "modern",
+  "data": "2012/05/09"
+ },
+ "NXD": {
+  "sn": "Next Destinies",
+  "api": [
+   "bw4"
+  ],
+  "k": "modern",
+  "data": "2012/02/08"
+ },
+ "NVI": {
+  "sn": "Noble Victories",
+  "api": [
+   "bw3"
+  ],
+  "k": "modern",
+  "data": "2011/11/16"
+ },
+ "EPO": {
+  "sn": "Emerging Powers",
+  "api": [
+   "bw2"
+  ],
+  "k": "modern",
+  "data": "2011/08/31"
+ },
+ "mcd11": {
+  "sn": "McDonald's Collection 2011",
+  "api": [
+   "mcd11"
+  ],
+  "k": "modern",
+  "data": "2011/06/17"
+ },
+ "BLW": {
+  "sn": "Black & White",
+  "api": [
+   "bw1"
+  ],
+  "k": "modern",
+  "data": "2011/04/25"
+ },
+ "PR-BLW": {
+  "sn": "BW Black Star Promos",
+  "api": [
+   "bwp"
+  ],
+  "k": "modern",
+  "data": "2011/03/01"
+ },
+ "CL": {
+  "sn": "Call of Legends",
+  "api": [
+   "col1"
+  ],
+  "k": "modern",
+  "data": "2011/02/09"
+ },
+ "TM": {
+  "sn": "HS—Triumphant",
+  "api": [
+   "hgss4"
+  ],
+  "k": "modern",
+  "data": "2010/11/03"
+ },
+ "UD": {
+  "sn": "HS—Undaunted",
+  "api": [
+   "hgss3"
+  ],
+  "k": "modern",
+  "data": "2010/08/18"
+ },
+ "UL": {
+  "sn": "HS—Unleashed",
+  "api": [
+   "hgss2"
+  ],
+  "k": "modern",
+  "data": "2010/05/12"
+ },
+ "HS": {
+  "sn": "HeartGold & SoulSilver",
+  "api": [
+   "hgss1"
+  ],
+  "k": "modern",
+  "data": "2010/02/10"
+ },
+ "PR-HS": {
+  "sn": "HGSS Black Star Promos",
+  "api": [
+   "hsp"
+  ],
+  "k": "modern",
+  "data": "2010/02/10"
+ },
+ "ru1": {
+  "sn": "Pokémon Rumble",
+  "api": [
+   "ru1"
+  ],
+  "k": "modern",
+  "data": "2009/12/02"
+ },
+ "AR": {
+  "sn": "Arceus",
+  "api": [
+   "pl4"
+  ],
+  "k": "modern",
+  "data": "2009/11/04"
+ },
+ "SV": {
+  "sn": "Supreme Victors",
+  "api": [
+   "pl3"
+  ],
+  "k": "modern",
+  "data": "2009/08/19"
+ },
+ "RR": {
+  "sn": "Rising Rivals",
+  "api": [
+   "pl2"
+  ],
+  "k": "modern",
+  "data": "2009/05/16"
+ },
+ "pop9": {
+  "sn": "POP Series 9",
+  "api": [
+   "pop9"
+  ],
+  "k": "modern",
+  "data": "2009/03/01"
+ },
+ "PL": {
+  "sn": "Platinum",
+  "api": [
+   "pl1"
+  ],
+  "k": "modern",
+  "data": "2009/02/11"
+ },
+ "SF": {
+  "sn": "Stormfront",
+  "api": [
+   "dp7"
+  ],
+  "k": "modern",
+  "data": "2008/11/01"
+ },
+ "pop8": {
+  "sn": "POP Series 8",
+  "api": [
+   "pop8"
+  ],
+  "k": "modern",
+  "data": "2008/09/01"
+ },
+ "LA": {
+  "sn": "Legends Awakened",
+  "api": [
+   "dp6"
+  ],
+  "k": "modern",
+  "data": "2008/08/01"
+ },
+ "MD": {
+  "sn": "Majestic Dawn",
+  "api": [
+   "dp5"
+  ],
+  "k": "modern",
+  "data": "2008/05/01"
+ },
+ "pop7": {
+  "sn": "POP Series 7",
+  "api": [
+   "pop7"
+  ],
+  "k": "modern",
+  "data": "2008/03/01"
+ },
+ "GE": {
+  "sn": "Great Encounters",
+  "api": [
+   "dp4"
+  ],
+  "k": "modern",
+  "data": "2008/02/01"
+ },
+ "SW": {
+  "sn": "Secret Wonders",
+  "api": [
+   "dp3"
+  ],
+  "k": "vintage",
+  "data": "2007/11/01"
+ },
+ "pop6": {
+  "sn": "POP Series 6",
+  "api": [
+   "pop6"
+  ],
+  "k": "vintage",
+  "data": "2007/09/01"
+ },
+ "MT": {
+  "sn": "Mysterious Treasures",
+  "api": [
+   "dp2"
+  ],
+  "k": "vintage",
+  "data": "2007/08/01"
+ },
+ "DP": {
+  "sn": "Diamond & Pearl",
+  "api": [
+   "dp1"
+  ],
+  "k": "vintage",
+  "data": "2007/05/01"
+ },
+ "PR-DPP": {
+  "sn": "DP Black Star Promos",
+  "api": [
+   "dpp"
+  ],
+  "k": "vintage",
+  "data": "2007/05/01"
+ },
+ "pop5": {
+  "sn": "POP Series 5",
+  "api": [
+   "pop5"
+  ],
+  "k": "vintage",
+  "data": "2007/03/01"
+ },
+ "PK": {
+  "sn": "Power Keepers",
+  "api": [
+   "ex16"
+  ],
+  "k": "vintage",
+  "data": "2007/02/02"
+ },
+ "DF": {
+  "sn": "Dragon Frontiers",
+  "api": [
+   "ex15"
+  ],
+  "k": "vintage",
+  "data": "2006/11/01"
+ },
+ "pop4": {
+  "sn": "POP Series 4",
+  "api": [
+   "pop4"
+  ],
+  "k": "vintage",
+  "data": "2006/08/01"
+ },
+ "CG": {
+  "sn": "Crystal Guardians",
+  "api": [
+   "ex14"
+  ],
+  "k": "vintage",
+  "data": "2006/08/01"
+ },
+ "HP": {
+  "sn": "Holon Phantoms",
+  "api": [
+   "ex13"
+  ],
+  "k": "vintage",
+  "data": "2006/05/01"
+ },
+ "pop3": {
+  "sn": "POP Series 3",
+  "api": [
+   "pop3"
+  ],
+  "k": "vintage",
+  "data": "2006/04/01"
+ },
+ "tk2a": {
+  "sn": "EX Trainer Kit 2 Plusle",
+  "api": [
+   "tk2a"
+  ],
+  "k": "vintage",
+  "data": "2006/03/01"
+ },
+ "tk2b": {
+  "sn": "EX Trainer Kit 2 Minun",
+  "api": [
+   "tk2b"
+  ],
+  "k": "vintage",
+  "data": "2006/03/01"
+ },
+ "LM": {
+  "sn": "Legend Maker",
+  "api": [
+   "ex12"
+  ],
+  "k": "vintage",
+  "data": "2006/02/01"
+ },
+ "DS": {
+  "sn": "Delta Species",
+  "api": [
+   "ex11"
+  ],
+  "k": "vintage",
+  "data": "2005/10/31"
+ },
+ "UF": {
+  "sn": "Unseen Forces",
+  "api": [
+   "ex10"
+  ],
+  "k": "vintage",
+  "data": "2005/08/01"
+ },
+ "pop2": {
+  "sn": "POP Series 2",
+  "api": [
+   "pop2"
+  ],
+  "k": "vintage",
+  "data": "2005/08/01"
+ },
+ "EM": {
+  "sn": "Emerald",
+  "api": [
+   "ex9"
+  ],
+  "k": "vintage",
+  "data": "2005/05/01"
+ },
+ "DX": {
+  "sn": "Deoxys",
+  "api": [
+   "ex8"
+  ],
+  "k": "vintage",
+  "data": "2005/02/01"
+ },
+ "TRR": {
+  "sn": "Team Rocket Returns",
+  "api": [
+   "ex7"
+  ],
+  "k": "vintage",
+  "data": "2004/11/01"
+ },
+ "RG": {
+  "sn": "FireRed & LeafGreen",
+  "api": [
+   "ex6"
+  ],
+  "k": "vintage",
+  "data": "2004/09/01"
+ },
+ "pop1": {
+  "sn": "POP Series 1",
+  "api": [
+   "pop1"
+  ],
+  "k": "vintage",
+  "data": "2004/09/01"
+ },
+ "HL": {
+  "sn": "Hidden Legends",
+  "api": [
+   "ex5"
+  ],
+  "k": "vintage",
+  "data": "2004/06/01"
+ },
+ "tk1b": {
+  "sn": "EX Trainer Kit Latios",
+  "api": [
+   "tk1b"
+  ],
+  "k": "vintage",
+  "data": "2004/06/01"
+ },
+ "tk1a": {
+  "sn": "EX Trainer Kit Latias",
+  "api": [
+   "tk1a"
+  ],
+  "k": "vintage",
+  "data": "2004/06/01"
+ },
+ "MA": {
+  "sn": "Team Magma vs Team Aqua",
+  "api": [
+   "ex4"
+  ],
+  "k": "vintage",
+  "data": "2004/03/01"
+ },
+ "DR": {
+  "sn": "EX Dragon",
+  "api": [
+   "ex3"
+  ],
+  "k": "vintage",
+  "data": "2003/11/24"
+ },
+ "PR-NP": {
+  "sn": "Nintendo Black Star Promos",
+  "api": [
+   "np"
+  ],
+  "k": "vintage",
+  "data": "2003/10/01"
+ },
+ "SS": {
+  "sn": "EX Sandstorm",
+  "api": [
+   "ex2"
+  ],
+  "k": "vintage",
+  "data": "2003/09/18"
+ },
+ "RS": {
+  "sn": "Ruby & Sapphire",
+  "api": [
+   "ex1"
+  ],
+  "k": "vintage",
+  "data": "2003/07/01"
+ },
+ "SK": {
+  "sn": "Skyridge",
+  "api": [
+   "ecard3"
+  ],
+  "k": "vintage",
+  "data": "2003/05/12"
+ },
+ "AQ": {
+  "sn": "Aquapolis",
+  "api": [
+   "ecard2"
+  ],
+  "k": "vintage",
+  "data": "2003/01/15"
+ },
+ "BP": {
+  "sn": "Best of Game",
+  "api": [
+   "bp"
+  ],
+  "k": "vintage",
+  "data": "2002/12/01"
+ },
+ "EX": {
+  "sn": "Expedition",
+  "api": [
+   "ecard1"
+  ],
+  "k": "vintage",
+  "data": "2002/09/15"
+ },
+ "LC": {
+  "sn": "Legendary Collection",
+  "api": [
+   "base6"
+  ],
+  "k": "vintage",
+  "data": "2002/05/24"
+ },
+ "NDE": {
+  "sn": "Neo Destiny",
+  "api": [
+   "neo4"
+  ],
+  "k": "vintage",
+  "data": "2002/02/28"
+ },
+ "NR": {
+  "sn": "Neo Revelation",
+  "api": [
+   "neo3"
+  ],
+  "k": "vintage",
+  "data": "2001/09/21"
+ },
+ "si1": {
+  "sn": "Southern Islands",
+  "api": [
+   "si1"
+  ],
+  "k": "vintage",
+  "data": "2001/07/31"
+ },
+ "NDI": {
+  "sn": "Neo Discovery",
+  "api": [
+   "neo2"
+  ],
+  "k": "vintage",
+  "data": "2001/06/01"
+ },
+ "NG": {
+  "sn": "Neo Genesis",
+  "api": [
+   "neo1"
+  ],
+  "k": "vintage",
+  "data": "2000/12/16"
+ },
+ "GC": {
+  "sn": "Gym Challenge",
+  "api": [
+   "gym2"
+  ],
+  "k": "vintage",
+  "data": "2000/10/16"
+ },
+ "GH": {
+  "sn": "Gym Heroes",
+  "api": [
+   "gym1"
+  ],
+  "k": "vintage",
+  "data": "2000/08/14"
+ },
+ "TR": {
+  "sn": "Team Rocket",
+  "api": [
+   "base5"
+  ],
+  "k": "vintage",
+  "data": "2000/04/24"
+ },
+ "B2": {
+  "sn": "Base Set 2",
+  "api": [
+   "base4"
+  ],
+  "k": "vintage",
+  "data": "2000/02/24"
+ },
+ "FO": {
+  "sn": "Fossil",
+  "api": [
+   "base3"
+  ],
+  "k": "vintage",
+  "data": "1999/10/10"
+ },
+ "WP": {
+  "sn": "Black Star Promo",
+  "api": [
+   "basep"
+  ],
+  "k": "vintage",
+  "data": "1999/07/01"
+ },
+ "JU": {
+  "sn": "Jungle",
+  "api": [
+   "base2"
+  ],
+  "k": "vintage",
+  "data": "1999/06/16"
+ },
+ "BS": {
+  "sn": "Base Set",
+  "api": [
+   "base1"
+  ],
+  "k": "vintage",
+  "data": "1999/01/09"
+ },
+ "SVG": {
+  "sn": "Special Deck SVG (JP)",
+  "api": [],
+  "k": "modern",
+  "data": ""
+ },
+ "CS6bC": {
+  "sn": "CS6bC (CN)",
+  "api": [],
+  "k": "modern",
+  "data": ""
+ },
+ "CS0G": {
+  "sn": "Gift box (CN)",
+  "api": [],
+  "k": "modern",
+  "data": ""
+ },
+ "SPC": {
+  "sn": "Super-Premium Collection",
+  "api": [],
+  "k": "modern",
+  "data": ""
+ },
+ "sv9a": {
+  "sn": "Heat Wave Arena (JP)",
+  "api": [],
+  "k": "modern",
+  "data": ""
+ }
+}

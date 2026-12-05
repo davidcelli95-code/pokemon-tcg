@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.tmp
+*_da_risolvere.csv
+.env

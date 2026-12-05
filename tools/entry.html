@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggiungi una carta · Collezione</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+/* IDEA   la pagina di un raccoglitore: a sinistra compili, a destra la bustina in cui la carta scivola dentro
+   COLORE blu banda #2A75BB, inchiostro #1D2C5E, giallo #FFCB05 (focus, cartellino), pagina azzurra #EEF4FB
+   TIPO   Segoe UI Variable (di sistema, nessun font esterno), cifre tabellari per i prezzi
+   UNICA COSA AUDACE la bustina con riflesso e cartellino del prezzo; il resto resta sobrio */
+:root{
+ --blu:#2a75bb;--ink:#1d2c5e;--giallo:#ffcb05;--pagina:#eef4fb;--tasca:#fff;--riga:#c3d8ef;--sub:#55618a;
+ --rosso:#c62d0b;--verde:#1b7f3b;
+ --display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+ --text:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}   /* altrimenti display:grid di section/.who vince sull'attributo */
+body{margin:0;background:var(--pagina);color:var(--ink);font:16px/1.5 var(--text)}
+a{color:var(--blu)}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+
+/* banda */
+.band{background:var(--blu);border-bottom:6px solid var(--giallo);color:#fff}
+.band .in{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:18px}
+.band img{height:46px;width:auto;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.band h1{font:700 30px/1.05 var(--display);letter-spacing:-.02em;margin:0;flex:1}
+.band a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--giallo);padding-bottom:1px;white-space:nowrap}
+
+/* impaginazione */
+.page{max-width:1080px;margin:0 auto;padding:28px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.form{display:grid;gap:30px}
+section{display:grid;gap:14px}
+h2{font:650 19px/1.2 var(--display);margin:0;letter-spacing:-.01em}
+.hint{margin:0;color:var(--sub);font-size:14.5px;max-width:62ch}
+label,.lab{font-weight:600;font-size:14.5px;display:grid;gap:6px}
+input,select{font:16px var(--text);color:var(--ink);background:var(--tasca);border:2px solid var(--riga);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
+input:focus,select:focus{border-color:var(--blu);outline:3px solid var(--giallo);outline-offset:0}
+input[disabled]{background:#f5f8fc;color:var(--sub)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* pillole: rarità e condizione */
+.pills{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
+.pills legend{font-weight:600;font-size:14.5px;margin-bottom:6px;padding:0}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;border:2px solid var(--riga);background:var(--tasca);font-size:14.5px;font-weight:600;cursor:pointer;user-select:none}
+.pills input:focus-visible+span{outline:3px solid var(--giallo);outline-offset:1px}
+.pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.cond span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cb)}
+.cond input:checked+span{background:var(--cb);border-color:var(--cb);color:var(--cf)}
+.cond input:checked+span::before{background:var(--cf);opacity:.85}
+
+/* combobox dei suggerimenti */
+.combo{position:relative}
+.combo input{font-size:18px;min-height:52px;padding-left:44px}
+.combo .lens{position:absolute;left:14px;bottom:15px;width:20px;height:20px;stroke:var(--sub);pointer-events:none}
+.list{position:absolute;z-index:10;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--tasca);border:2px solid var(--blu);border-radius:12px;box-shadow:0 14px 30px -12px rgba(29,44,94,.45);max-height:420px;overflow:auto}
+.list[hidden]{display:none}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
+.opt img{width:40px;height:56px;object-fit:cover;border-radius:4px;background:var(--pagina)}
+.opt b{font-weight:650;display:block;line-height:1.25}
+.opt small{color:var(--sub);font-size:13.5px}
+.opt .no{font:600 14px var(--display);font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+.opt mark{background:none;color:inherit;text-decoration:underline 2px var(--giallo);text-underline-offset:3px}
+.opt[aria-selected=true]{background:var(--pagina);box-shadow:inset 3px 0 0 var(--blu)}
+.empty{padding:12px;color:var(--sub);font-size:14.5px}
+
+/* valore */
+.cm{display:grid;gap:12px;padding:16px;border-radius:12px;background:var(--tasca);border:2px dashed var(--riga)}
+.cm p{margin:0;font-size:14.5px;max-width:62ch}
+.price{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:end}
+.eur{position:relative}.eur input{padding-right:34px;font-variant-numeric:tabular-nums}
+.eur::after{content:"€";position:absolute;right:13px;bottom:12px;color:var(--sub);font-weight:600}
+output{display:grid;gap:2px;font-size:13.5px;color:var(--sub);min-width:84px}
+output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* azione e stato */
+.go{font:650 17px var(--display);min-height:54px;border:0;border-radius:12px;background:var(--ink);color:var(--giallo);cursor:pointer;padding:0 28px;justify-self:start}
+.go[disabled]{background:#9aa6c4;color:#eef2fa;cursor:not-allowed}
+.status{margin:0;padding:12px 14px;border-radius:10px;font-size:15px}
+.status:empty{display:none}
+.status.ok{background:#dff3e5;color:#0f4d24}.status.err{background:#fde4dc;color:#7d1b04}.status.info{background:var(--tasca);color:var(--sub)}
+.done{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.done li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--tasca);border-radius:10px;padding:6px 12px 6px 6px}
+.done img{width:32px;height:45px;object-fit:cover;border-radius:3px}
+.done small{color:var(--sub)}
+.done em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
+
+/* la bustina */
+.side{position:sticky;top:24px;display:grid;gap:18px;justify-items:center}
+.sleeve{position:relative;width:100%;aspect-ratio:63/88;border-radius:16px;padding:12px;background:rgba(255,255,255,.55);border:2px dashed var(--riga);overflow:hidden}
+.sleeve::before{content:"";position:absolute;inset:0;background:url(../deco/pokeball.png) 50% 38%/42% no-repeat;opacity:.1;filter:grayscale(1)}
+.sleeve .ph{position:absolute;inset:auto 24px 20%;margin:0;text-align:center;color:var(--sub);font-size:14.5px}
+.sleeve img{position:relative;display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
+.sleeve.full{border:2px solid rgba(29,44,94,.18);background:rgba(255,255,255,.75);box-shadow:0 18px 30px -18px rgba(29,44,94,.55)}
+.sleeve.full::before,.sleeve.full .ph{display:none}
+/* labbro della bustina e riflesso della plastica */
+.sleeve.full::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(29,44,94,.10) 0,rgba(29,44,94,.10) 14px,transparent 14px),
+ linear-gradient(112deg,transparent 38%,rgba(255,255,255,.45) 47%,rgba(255,255,255,.05) 56%,transparent 60%)}
+.sleeve.in img{animation:inserisci .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes inserisci{from{transform:translateY(-18%);opacity:0}to{transform:none;opacity:1}}
+.who{text-align:center;display:grid;gap:2px}
+.who b{font:700 21px/1.2 var(--display);letter-spacing:-.01em}
+.who span{color:var(--sub);font-size:14.5px}
+.tag{background:var(--giallo);color:var(--ink);border-radius:6px 14px 14px 6px;padding:8px 16px 8px 26px;position:relative;rotate:-2deg;box-shadow:0 3px 0 rgba(29,44,94,.25);text-align:left}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pagina);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.tag b{display:block;font:750 24px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.tag small{font-size:13px;font-variant-numeric:tabular-nums}
+.tag[hidden]{display:none}
+
+@media (max-width:860px){
+ .page{grid-template-columns:1fr;gap:26px}
+ .side{position:static;order:-1;grid-template-columns:120px minmax(0,1fr);justify-items:start;align-items:center;gap:8px 16px}
+ .sleeve{grid-row:span 2;padding:6px;border-radius:10px}.sleeve .ph{display:none}
+ .who{text-align:left}.band h1{font-size:24px}.band img{height:36px}
+ .price{grid-template-columns:1fr 1fr}.price label{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.sleeve.in img{animation:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <img src="../deco/dclogo.png" alt="" width="66" height="46">
+ <h1>Aggiungi una carta</h1>
+ <a href="../" target="_blank" rel="noopener">Apri la collezione</a>
+</div></header>
+
+<main class="page">
+ <div class="form">
+  <section aria-labelledby="h1">
+   <h2 id="h1">Quale carta</h2>
+   <label>Set<select id="set"></select></label>
+   <fieldset class="pills" id="rar"><legend>Rarità</legend></fieldset>
+   <div class="combo">
+    <label for="q">Nome o numero</label>
+    <svg class="lens" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="list" autocomplete="off" spellcheck="false" disabled placeholder="Scegli prima il set">
+    <ul class="list" id="list" role="listbox" aria-label="Carte suggerite" hidden></ul>
+   </div>
+   <p class="hint">I nomi sono quelli inglesi dell'archivio pokemontcg.io. Per una carta col nome italiano scrivi il numero, per esempio 183.</p>
+  </section>
+
+  <section aria-labelledby="h2">
+   <h2 id="h2">La tua copia</h2>
+   <label>Nome in collezione<input id="n" placeholder="Si compila quando scegli la carta"></label>
+   <fieldset class="pills cond" id="cond"><legend>Condizione</legend></fieldset>
+   <div class="row">
+    <label>Lingua<select id="l"><option value="ITA">Italiano</option><option value="ENG">Inglese</option><option value="JAP">Giapponese</option><option value="CHN">Cinese</option><option value="KOR">Coreano</option><option value="DEU">Tedesco</option><option value="FRA">Francese</option></select></label>
+    <label>Edizione<select id="e"><option>Unlimited</option><option>1st Edition</option><option>Shadowless</option><option>Promo</option></select></label>
+   </div>
+   <label>Note<input id="note" placeholder="Es. SIR, doppione, timbro"></label>
+  </section>
+
+  <section aria-labelledby="h3">
+   <h2 id="h3">Quanto vale</h2>
+   <div class="cm">
+    <p id="howto">Scegli la carta: qui comparirà il link a Cardmarket con i filtri da impostare.</p>
+    <div class="price">
+     <label>Inserzione più bassa<span class="eur"><input id="mn" inputmode="decimal" placeholder="0,00"></span></label>
+     <output id="omx" for="mn">Massimo<b>—</b></output>
+     <output id="op" for="mn">Prezzo<b>—</b></output>
+    </div>
+    <p class="hint">Il massimo è l'inserzione più bassa più il 20%, il prezzo è la mediana tra i due. Senza inserzione la carta entra senza valore.</p>
+   </div>
+  </section>
+
+  <button class="go" id="add" type="button" disabled>Aggiungi alla collezione</button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section id="sess" aria-labelledby="h4" hidden>
+   <h2 id="h4">Aggiunte in questa sessione</h2>
+   <ul class="done" id="done"></ul>
+   <p class="hint">Sono salvate nel PC. Per vederle online servono commit e push.</p>
+  </section>
+ </div>
+
+ <aside class="side" aria-label="Carta scelta">
+  <div class="sleeve" id="sleeve"><p class="ph">La carta che scegli compare qui</p></div>
+  <div class="who" id="who" hidden><b id="wn"></b><span id="ws"></span><span id="wr"></span></div>
+  <div class="tag" id="tag" hidden><b id="tp"></b><small id="tr"></small></div>
+ </aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const eur=v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const COND={MT:['#1b7f3b','#fff','Mint'],NM:['#4caf50','#fff','Near Mint'],EX:['#a5d46a','#1d2c5e','Excellent'],GD:['#ffcb05','#1d2c5e','Good'],LP:['#f7a440','#1d2c5e','Light Played'],PL:['#e8673a','#fff','Played'],PO:['#cc0000','#fff','Poor']};
+const LANG={ITA:'Italiano',ENG:'Inglese',JAP:'Giapponese',CHN:'Cinese',KOR:'Coreano',DEU:'Tedesco',FRA:'Francese'};
+let META={},CARDS=[],view=[],active=-1,sel=null,setName='';
+const q=$('q'),list=$('list');
+const status=(t,k='info')=>{$('status').textContent=t;$('status').className='status '+k};
+async function api(url,opt){const r=await fetch(url,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
+const radio=(name)=>document.querySelector(`input[name=${name}]:checked`)?.value||'';
+
+// ---------- avvio: set, rarità, condizioni ----------
+Promise.all([api('/api/sets'),fetch('/data.json').then(r=>r.json())]).then(([m,d])=>{
+ META=m;const used=new Set(d.map(x=>x.s)),all=Object.entries(m.sets);
+ const opt=([k,v])=>`<option value="${esc(k)}"${v.api.length?'':' disabled'}>${esc(v.sn)} (${esc(k)})${v.api.length?'':', da inserire a mano'}</option>`;
+ $('set').innerHTML=`<option value="">Scegli il set</option><optgroup label="Già nella tua collezione">${all.filter(([k])=>used.has(k)).map(opt).join('')}</optgroup><optgroup label="Tutti gli altri">${all.filter(([k])=>!used.has(k)).map(opt).join('')}</optgroup>`;
+ $('rar').insertAdjacentHTML('beforeend',['',...Object.keys(m.rarity)].map(r=>`<label><input type="radio" name="rar" value="${esc(r)}"${r?'':' checked'}><span>${r?esc(r):'Tutte'}</span></label>`).join(''));
+ $('cond').insertAdjacentHTML('beforeend',Object.entries(COND).map(([k,c])=>`<label title="${c[2]}"><input type="radio" name="cond" value="${k}"${k==='NM'?' checked':''}><span style="--cb:${c[0]};--cf:${c[1]}">${k}</span></label>`).join(''));
+ let last='';try{last=localStorage.getItem('pkm-ins-set')||''}catch(e){}
+ if(last&&m.sets[last]?.api.length){$('set').value=last;loadSet()}
+}).catch(e=>status('Non riesco a leggere set e collezione: '+e.message,'err'));
+
+// ---------- carte del set, scaricate una volta ----------
+async function loadSet(){
+ const code=$('set').value;clearSel();CARDS=[];closeList();
+ if(!code){q.disabled=true;q.placeholder='Scegli prima il set';return}
+ try{localStorage.setItem('pkm-ins-set',code)}catch(e){}
+ setName=META.sets[code].sn;q.disabled=true;q.placeholder='Carico le carte del set…';
+ try{
+  const r=await api('/api/setcards?set='+encodeURIComponent(code));
+  if($('set').value!==code)return;            // nel frattempo hai cambiato set
+  CARDS=r.cards.map(c=>({...c,_n:norm(c.name),_k:norm(c.num.split('/')[0])}));
+  q.disabled=false;q.placeholder=`Scrivi il nome o il numero (${CARDS.length} carte)`;status('');
+  if(q.value.trim())suggest();else q.focus();
+ }catch(e){q.placeholder='Set non disponibile';status(e.message,'err')}
+}
+$('set').addEventListener('change',loadSet);
+$('rar').addEventListener('change',()=>{if(q.value.trim()&&!sel)suggest()});
+
+// ---------- suggerimenti mentre scrivi ----------
+function suggest(){
+ const t=norm(q.value).trim(),r=radio('rar');
+ if(!t){closeList();return}
+ const words=t.split(/\s+/),ok=META.rarity[r];
+ view=CARDS.filter(c=>(!r||ok.includes(c.rarity))&&words.every(w=>c._n.includes(w)||c._k.startsWith(w)))
+  .map((c,i)=>({c,s:c._k===t?0:c._n.startsWith(t)?1:c._n.includes(' '+words[0])?2:3,i}))
+  .sort((a,b)=>a.s-b.s||a.i-b.i).slice(0,8).map(x=>x.c);
+ active=view.length?0:-1;
+ list.innerHTML=view.length?view.map((c,i)=>`<li class="opt" role="option" id="o${i}" data-i="${i}" aria-selected="${i===active}"><img src="${esc(c.small)}" alt="" loading="lazy"><span><b>${mark(c.name,words[0])}</b><small>${esc(c.rarity||'Rarità non indicata')}</small></span><span class="no">${esc(c.num)}</span></li>`).join('')
+  :`<li class="empty">Nessuna carta in ${esc(setName)} con «${esc(q.value.trim())}»${r?' e rarità '+esc(r):''}.</li>`;
+ list.hidden=false;q.setAttribute('aria-expanded','true');q.setAttribute('aria-activedescendant',active>=0?'o0':'');
+}
+function mark(name,w){
+ const i=norm(name).indexOf(w);
+ return i<0||!w?esc(name):esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+w.length))+'</mark>'+esc(name.slice(i+w.length));
+}
+function move(d){
+ if(!view.length)return;active=(active+d+view.length)%view.length;
+ for(const li of list.children)li.setAttribute?.('aria-selected',li.dataset.i==active);
+ q.setAttribute('aria-activedescendant','o'+active);$('o'+active)?.scrollIntoView({block:'nearest'});
+}
+function closeList(){list.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
+q.addEventListener('input',()=>{if(sel&&q.value!==sel.name)clearSel();suggest()});
+q.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();list.hidden?suggest():move(1)}
+ else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+ else if(e.key==='Enter'&&!list.hidden&&active>=0){e.preventDefault();pick(view[active])}
+ else if(e.key==='Escape')closeList();
+});
+list.addEventListener('mousedown',e=>{const li=e.target.closest('.opt');if(li){e.preventDefault();pick(view[+li.dataset.i])}});
+q.addEventListener('blur',()=>setTimeout(closeList,120));
+
+// ---------- carta scelta ----------
+function noteFor(c){const r=Object.entries(META.rarity).find(([,v])=>v.includes(c.rarity));return r&&META.note[r[0]]||''}
+function pick(c){
+ sel=c;q.value=c.name;closeList();
+ $('n').value=c.name;$('note').value=noteFor(c);$('mn').value='';calc();
+ const s=$('sleeve');s.className='sleeve full';s.innerHTML=`<img src="${esc(c.large)}" alt="${esc(c.name)}">`;
+ s.querySelector('img').addEventListener('load',()=>s.classList.add('in'),{once:true});
+ $('wn').textContent=c.name;$('ws').textContent=`${c.set}, n. ${c.num}`;$('wr').textContent=c.rarity||'';$('who').hidden=false;
+ howto();$('add').disabled=false;status('');
+}
+function clearSel(){
+ sel=null;$('add').disabled=true;$('who').hidden=true;$('tag').hidden=true;
+ $('sleeve').className='sleeve';$('sleeve').innerHTML='<p class="ph">La carta che scegli compare qui</p>';
+ $('howto').textContent='Scegli la carta: qui comparirà il link a Cardmarket con i filtri da impostare.';
+}
+function howto(){
+ if(!sel)return;
+ $('howto').innerHTML=`<a href="${esc(sel.cm_url)}" target="_blank" rel="noopener">Apri ${esc(sel.name)} su Cardmarket</a>, scegli la versione <b>${esc(sel.num)}</b>, filtra lingua <b>${esc(LANG[$('l').value])}</b> e condizione <b>${esc(radio('cond'))}</b>, poi scrivi qui il prezzo dell'inserzione più bassa.`;
+}
+$('cond').addEventListener('change',howto);$('l').addEventListener('change',howto);
+
+// anteprima della regola: il valore salvato lo ricalcola il server (pk_core.prices_from_min)
+function calc(){
+ const v=parseFloat($('mn').value.trim().replace(',','.')),ok=Number.isFinite(v)&&v>=0,mx=v+v*(META.markup??0.2),p=(v+mx)/2;
+ $('omx').innerHTML='Massimo<b>'+(ok?eur(mx):'—')+'</b>';$('op').innerHTML='Prezzo<b>'+(ok?eur(p):'—')+'</b>';
+ $('tag').hidden=!(ok&&sel);if(ok){$('tp').textContent=eur(p);$('tr').textContent=eur(v)+' – '+eur(mx)}
+}
+$('mn').addEventListener('input',calc);
+
+// ---------- aggiunta ----------
+$('add').addEventListener('click',async()=>{
+ if(!sel)return;$('add').disabled=true;status('Scarico l\'immagine e aggiorno la collezione…');
+ try{
+  const mn=$('mn').value.trim().replace(',','.');
+  const x=await api('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api:sel.api,n:$('n').value,c:radio('cond'),l:$('l').value,e:$('e').value,mn,note:$('note').value})});
+  status(`Aggiunta alla collezione: ${x.n}, ${x.num}${x.twin?'. È un doppione: uso la stessa immagine.':'.'}`,'ok');
+  $('sess').hidden=false;
+  $('done').insertAdjacentHTML('afterbegin',`<li><img src="${esc(sel.small)}" alt=""><span>${esc(x.n)} <small>${esc(x.sn)}, ${esc(x.num)}, ${esc(x.c)}</small></span><em>${x.p!=null?eur(x.p):'senza valore'}</em></li>`);
+  q.value='';$('n').value='';$('note').value='';$('mn').value='';clearSel();calc();q.focus();
+ }catch(err){status(err.message,'err');$('add').disabled=false}
+});
+}
+</script>
+</body>
+</html>

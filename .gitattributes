@@ -1,0 +1,2 @@
+# i file .cmd devono avere fine riga Windows, altrimenti cmd li legge male
+*.cmd text eol=crlf
