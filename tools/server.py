@@ -37,9 +37,9 @@ ORIGINS = {f'http://{h}' for h in HOSTS}
 MAX_BODY = 16 * 1024
 MAX_PHOTO_BODY = 4 * 1024 * 1024   # /api/photo: foto in base64, il modulo la riduce prima a 600 px
 STATIC = re.compile(r'^/(|index\.html|data\.json|manifest\.webmanifest|favicon\.png|icon-\d+\.png|thumb\.jpg'
-                    r'|(img|sp|deco)/[A-Za-z0-9_-]+\.(jpg|png)|foto/\d+-[fb]\.jpg|tools/(entry|foto)\.html)$')
-CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; img-src 'self' data: https://images.pokemontcg.io https://images.scrydex.com; "
+                    r'|(img|sp|deco)/[A-Za-z0-9_-]+\.(jpg|png)|fonts/[A-Za-z0-9_-]+\.woff2|foto/\d+-[fb]\.jpg|tools/(entry|foto)\.html)$')
+CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+       "font-src 'self'; img-src 'self' data: https://images.pokemontcg.io https://images.scrydex.com; "
        "connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
 
 
@@ -50,6 +50,8 @@ class Server(ThreadingHTTPServer):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.woff2': 'font/woff2'}   # font locali (fonts/)
+
     def _host_ok(self):
         if self.headers.get('Host') in HOSTS:
             return True

@@ -1,0 +1,4 @@
+Plus Jakarta Sans (font variabile, pesi 400-800), sottoinsiemi latin e latin-ext.
+Autori: Tokotype (Gumpita Rahayu). Licenza: SIL Open Font License 1.1 - https://openfontlicense.org
+Sorgente: https://github.com/tokotype/PlusJakartaSans - file scaricati da Google Fonts il 13/12/2026.
+Usati in locale da index.html per non fare richieste a Google Fonts.

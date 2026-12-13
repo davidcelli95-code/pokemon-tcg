@@ -1,6 +1,7 @@
 {
  "DLR": {
   "sn": "Delta Reign",
+  "it": "Dominio Delta",
   "api": [
    "me6"
   ],
@@ -9,6 +10,7 @@
  },
  "30C": {
   "sn": "30th Celebration",
+  "it": "30° Anniversario",
   "api": [
    "me55",
    "me55c"
@@ -18,6 +20,7 @@
  },
  "PBL": {
   "sn": "Pitch Black",
+  "it": "Buio Pesto",
   "api": [
    "me5"
   ],
@@ -26,6 +29,7 @@
  },
  "CRI": {
   "sn": "Chaos Rising",
+  "it": "Caos Nascente",
   "api": [
    "me4"
   ],
@@ -34,6 +38,7 @@
  },
  "POR": {
   "sn": "Perfect Order",
+  "it": "Equilibrio Perfetto",
   "api": [
    "me3"
   ],
@@ -42,6 +47,7 @@
  },
  "ASC": {
   "sn": "Ascended Heroes",
+  "it": "Ascesa Eroica",
   "api": [
    "me2pt5"
   ],
@@ -50,6 +56,7 @@
  },
  "PFL": {
   "sn": "Phantasmal Flames",
+  "it": "Fiamme Spettrali",
   "api": [
    "me2"
   ],
@@ -58,6 +65,7 @@
  },
  "MEG": {
   "sn": "Mega Evolution",
+  "it": "Megaevoluzione",
   "api": [
    "me1"
   ],
@@ -66,6 +74,7 @@
  },
  "BLK": {
   "sn": "Black Bolt",
+  "it": "Luce Nera",
   "api": [
    "zsv10pt5"
   ],
@@ -74,6 +83,7 @@
  },
  "WHT": {
   "sn": "White Flare",
+  "it": "Fuoco Bianco",
   "api": [
    "rsv10pt5"
   ],
@@ -82,6 +92,7 @@
  },
  "DRI": {
   "sn": "Destined Rivals",
+  "it": "Rivali Predestinati",
   "api": [
    "sv10"
   ],
@@ -90,6 +101,7 @@
  },
  "JTG": {
   "sn": "Journey Together",
+  "it": "Avventure Insieme",
   "api": [
    "sv9"
   ],
@@ -98,6 +110,7 @@
  },
  "PRE": {
   "sn": "Prismatic Evolutions",
+  "it": "Evoluzioni Prismatiche",
   "api": [
    "sv8pt5"
   ],
@@ -106,6 +119,7 @@
  },
  "SSP": {
   "sn": "Surging Sparks",
+  "it": "Scintille Folgoranti",
   "api": [
    "sv8"
   ],
@@ -114,6 +128,7 @@
  },
  "SCR": {
   "sn": "Stellar Crown",
+  "it": "Corona Astrale",
   "api": [
    "sv7"
   ],
@@ -122,6 +137,7 @@
  },
  "SFA": {
   "sn": "Shrouded Fable",
+  "it": "Segreto Fiabesco",
   "api": [
    "sv6pt5"
   ],
@@ -130,6 +146,7 @@
  },
  "TWM": {
   "sn": "Twilight Masquerade",
+  "it": "Crepuscolo Mascherato",
   "api": [
    "sv6"
   ],
@@ -138,6 +155,7 @@
  },
  "TEF": {
   "sn": "Temporal Forces",
+  "it": "Cronoforze",
   "api": [
    "sv5"
   ],
@@ -146,6 +164,7 @@
  },
  "PAF": {
   "sn": "Paldean Fates",
+  "it": "Destino di Paldea",
   "api": [
    "sv4pt5"
   ],
@@ -154,6 +173,7 @@
  },
  "PAR": {
   "sn": "Paradox Rift",
+  "it": "Paradosso Temporale",
   "api": [
    "sv4"
   ],
@@ -170,6 +190,7 @@
  },
  "OBF": {
   "sn": "Obsidian Flames",
+  "it": "Ossidiana Infuocata",
   "api": [
    "sv3"
   ],
@@ -178,6 +199,7 @@
  },
  "PAL": {
   "sn": "Paldea Evolved",
+  "it": "Evoluzioni a Paldea",
   "api": [
    "sv2"
   ],
@@ -186,6 +208,7 @@
  },
  "SVI": {
   "sn": "Scarlet & Violet",
+  "it": "Scarlatto e Violetto",
   "api": [
    "sv1"
   ],
@@ -202,6 +225,7 @@
  },
  "CRZ": {
   "sn": "Crown Zenith",
+  "it": "Zenit Regale",
   "api": [
    "swsh12pt5gg",
    "swsh12pt5"
@@ -219,6 +243,7 @@
  },
  "SIT": {
   "sn": "Silver Tempest",
+  "it": "Tempesta Argentata",
   "api": [
    "swsh12",
    "swsh12tg"
@@ -228,6 +253,7 @@
  },
  "LOR": {
   "sn": "Lost Origin",
+  "it": "Origine Perduta",
   "api": [
    "swsh11tg",
    "swsh11"
@@ -253,6 +279,7 @@
  },
  "ASR": {
   "sn": "Astral Radiance",
+  "it": "Lucentezza Siderale",
   "api": [
    "swsh10tg",
    "swsh10"
@@ -262,6 +289,7 @@
  },
  "BRS": {
   "sn": "Brilliant Stars",
+  "it": "Astri Lucenti",
   "api": [
    "swsh9",
    "swsh9tg"
@@ -271,6 +299,7 @@
  },
  "FST": {
   "sn": "Fusion Strike",
+  "it": "Colpo Fusione",
   "api": [
    "swsh8"
   ],
@@ -279,6 +308,7 @@
  },
  "CEL": {
   "sn": "Celebrations",
+  "it": "Gran Festa",
   "api": [
    "cel25c",
    "cel25"
@@ -288,6 +318,7 @@
  },
  "EVS": {
   "sn": "Evolving Skies",
+  "it": "Evoluzioni Eteree",
   "api": [
    "swsh7"
   ],
@@ -296,6 +327,7 @@
  },
  "CRE": {
   "sn": "Chilling Reign",
+  "it": "Regno Glaciale",
   "api": [
    "swsh6"
   ],
@@ -304,6 +336,7 @@
  },
  "BST": {
   "sn": "Battle Styles",
+  "it": "Stili di Lotta",
   "api": [
    "swsh5"
   ],
@@ -312,6 +345,7 @@
  },
  "SHF": {
   "sn": "Shining Fates",
+  "it": "Destino Splendente",
   "api": [
    "swsh45sv",
    "swsh45"
@@ -329,6 +363,7 @@
  },
  "VIV": {
   "sn": "Vivid Voltage",
+  "it": "Voltaggio Sfolgorante",
   "api": [
    "swsh4"
   ],
@@ -337,6 +372,7 @@
  },
  "CPA": {
   "sn": "Champion's Path",
+  "it": "Futuri Campioni",
   "api": [
    "swsh35"
   ],
@@ -353,6 +389,7 @@
  },
  "DAA": {
   "sn": "Darkness Ablaze",
+  "it": "Fiamme Oscure",
   "api": [
    "swsh3"
   ],
@@ -361,6 +398,7 @@
  },
  "RCL": {
   "sn": "Rebel Clash",
+  "it": "Fragore Ribelle",
   "api": [
    "swsh2"
   ],
@@ -369,6 +407,7 @@
  },
  "SSH": {
   "sn": "Sword & Shield",
+  "it": "Spada e Scudo",
   "api": [
    "swsh1"
   ],
@@ -385,6 +424,7 @@
  },
  "CEC": {
   "sn": "Cosmic Eclipse",
+  "it": "Eclissi Cosmica",
   "api": [
    "sm12"
   ],
@@ -401,6 +441,7 @@
  },
  "HIF": {
   "sn": "Hidden Fates",
+  "it": "Destino Sfuggente",
   "api": [
    "sm115",
    "sma"
@@ -410,6 +451,7 @@
  },
  "UNM": {
   "sn": "Unified Minds",
+  "it": "Sintonia Mentale",
   "api": [
    "sm11"
   ],
@@ -418,6 +460,7 @@
  },
  "UNB": {
   "sn": "Unbroken Bonds",
+  "it": "Legami Inossidabili",
   "api": [
    "sm10"
   ],
@@ -434,6 +477,7 @@
  },
  "TEU": {
   "sn": "Team Up",
+  "it": "Gioco di Squadra",
   "api": [
    "sm9"
   ],
@@ -442,6 +486,7 @@
  },
  "LOT": {
   "sn": "Lost Thunder",
+  "it": "Tuoni Perduti",
   "api": [
    "sm8"
   ],
@@ -458,6 +503,7 @@
  },
  "DRM": {
   "sn": "Dragon Majesty",
+  "it": "Trionfo Dei Draghi",
   "api": [
    "sm75"
   ],
@@ -466,6 +512,7 @@
  },
  "CES": {
   "sn": "Celestial Storm",
+  "it": "Tempesta Astrale",
   "api": [
    "sm7"
   ],
@@ -474,6 +521,7 @@
  },
  "FLI": {
   "sn": "Forbidden Light",
+  "it": "Apocalisse Di Luce",
   "api": [
    "sm6"
   ],
@@ -482,6 +530,7 @@
  },
  "UPR": {
   "sn": "Ultra Prism",
+  "it": "Ultraprisma",
   "api": [
    "sm5"
   ],
@@ -498,6 +547,7 @@
  },
  "CIN": {
   "sn": "Crimson Invasion",
+  "it": "Invasione Scarlatta",
   "api": [
    "sm4"
   ],
@@ -506,6 +556,7 @@
  },
  "SLG": {
   "sn": "Shining Legends",
+  "it": "Leggende Iridescenti",
   "api": [
    "sm35"
   ],
@@ -514,6 +565,7 @@
  },
  "BUS": {
   "sn": "Burning Shadows",
+  "it": "Ombre Infuocate",
   "api": [
    "sm3"
   ],
@@ -522,6 +574,7 @@
  },
  "GRI": {
   "sn": "Guardians Rising",
+  "it": "Guardiani Nascenti",
   "api": [
    "sm2"
   ],
@@ -530,6 +583,7 @@
  },
  "SUM": {
   "sn": "Sun & Moon",
+  "it": "Sole e Luna",
   "api": [
    "sm1"
   ],
@@ -538,6 +592,7 @@
  },
  "PR-SM": {
   "sn": "SM Black Star Promos",
+  "it": "SL Promo",
   "api": [
    "smp"
   ],
@@ -546,6 +601,7 @@
  },
  "EVO": {
   "sn": "Evolutions",
+  "it": "Evoluzioni",
   "api": [
    "xy12"
   ],
@@ -562,6 +618,7 @@
  },
  "STS": {
   "sn": "Steam Siege",
+  "it": "Vapori Accesi",
   "api": [
    "xy11"
   ],
@@ -570,6 +627,7 @@
  },
  "FCO": {
   "sn": "Fates Collide",
+  "it": "Destini Incrociati",
   "api": [
    "xy10"
   ],
@@ -578,6 +636,7 @@
  },
  "GEN": {
   "sn": "Generations",
+  "it": "Generazioni",
   "api": [
    "g1"
   ],
@@ -586,6 +645,7 @@
  },
  "BKP": {
   "sn": "BREAKpoint",
+  "it": "Turbo Crash",
   "api": [
    "xy9"
   ],
@@ -602,6 +662,7 @@
  },
  "BKT": {
   "sn": "BREAKthrough",
+  "it": "Turbo Blitz",
   "api": [
    "xy8"
   ],
@@ -610,6 +671,7 @@
  },
  "AOR": {
   "sn": "Ancient Origins",
+  "it": "Antiche Origini",
   "api": [
    "xy7"
   ],
@@ -618,6 +680,7 @@
  },
  "ROS": {
   "sn": "Roaring Skies",
+  "it": "Furie Volanti",
   "api": [
    "xy6"
   ],
@@ -634,6 +697,7 @@
  },
  "PRC": {
   "sn": "Primal Clash",
+  "it": "Scontro Primordiale",
   "api": [
    "xy5"
   ],
@@ -642,6 +706,7 @@
  },
  "PHF": {
   "sn": "Phantom Forces",
+  "it": "Forze Spettrali",
   "api": [
    "xy4"
   ],
@@ -650,6 +715,7 @@
  },
  "FFI": {
   "sn": "Furious Fists",
+  "it": "Colpi Furiosi",
   "api": [
    "xy3"
   ],
@@ -666,6 +732,7 @@
  },
  "FLF": {
   "sn": "Flashfire",
+  "it": "Fuoco Infernale",
   "api": [
    "xy2"
   ],
@@ -682,6 +749,7 @@
  },
  "KSS": {
   "sn": "Kalos Starter Set",
+  "it": "Benvenuti a Kalos",
   "api": [
    "xy0"
   ],
@@ -698,6 +766,7 @@
  },
  "PR-XY": {
   "sn": "XY Black Star Promos",
+  "it": "XY Promo",
   "api": [
    "xyp"
   ],
@@ -706,6 +775,7 @@
  },
  "PLB": {
   "sn": "Plasma Blast",
+  "it": "Esplosione Plasma",
   "api": [
    "bw10"
   ],
@@ -714,6 +784,7 @@
  },
  "PLF": {
   "sn": "Plasma Freeze",
+  "it": "Glaciazione Plasma",
   "api": [
    "bw9"
   ],
@@ -722,6 +793,7 @@
  },
  "PLS": {
   "sn": "Plasma Storm",
+  "it": "Uragano Plasma",
   "api": [
    "bw8"
   ],
@@ -730,6 +802,7 @@
  },
  "BCR": {
   "sn": "Boundaries Crossed",
+  "it": "Confini Varcati",
   "api": [
    "bw7"
   ],
@@ -738,6 +811,7 @@
  },
  "DRV": {
   "sn": "Dragon Vault",
+  "it": "Tesoro dei Draghi",
   "api": [
    "dv1"
   ],
@@ -746,6 +820,7 @@
  },
  "DRX": {
   "sn": "Dragons Exalted",
+  "it": "Stirpe dei Draghi",
   "api": [
    "bw6"
   ],
@@ -762,6 +837,7 @@
  },
  "DEX": {
   "sn": "Dark Explorers",
+  "it": "Esploratori delle Tenebre",
   "api": [
    "bw5"
   ],
@@ -770,6 +846,7 @@
  },
  "NXD": {
   "sn": "Next Destinies",
+  "it": "Destini Futuri",
   "api": [
    "bw4"
   ],
@@ -778,6 +855,7 @@
  },
  "NVI": {
   "sn": "Noble Victories",
+  "it": "Vittorie Regali",
   "api": [
    "bw3"
   ],
@@ -786,6 +864,7 @@
  },
  "EPO": {
   "sn": "Emerging Powers",
+  "it": "Nuove Forze",
   "api": [
    "bw2"
   ],
@@ -794,6 +873,7 @@
  },
  "mcd11": {
   "sn": "McDonald's Collection 2011",
+  "it": "McDonald's Collection",
   "api": [
    "mcd11"
   ],
@@ -802,6 +882,7 @@
  },
  "BLW": {
   "sn": "Black & White",
+  "it": "Nero e Bianco",
   "api": [
    "bw1"
   ],
@@ -810,6 +891,7 @@
  },
  "PR-BLW": {
   "sn": "BW Black Star Promos",
+  "it": "NB Promo",
   "api": [
    "bwp"
   ],
@@ -818,6 +900,7 @@
  },
  "CL": {
   "sn": "Call of Legends",
+  "it": "Richiamo delle Leggende",
   "api": [
    "col1"
   ],
@@ -858,6 +941,7 @@
  },
  "PR-HS": {
   "sn": "HGSS Black Star Promos",
+  "it": "HGSS Promo",
   "api": [
    "hsp"
   ],
@@ -890,6 +974,7 @@
  },
  "RR": {
   "sn": "Rising Rivals",
+  "it": "L'Ascesa dei Rivali",
   "api": [
    "pl2"
   ],
@@ -898,6 +983,7 @@
  },
  "pop9": {
   "sn": "POP Series 9",
+  "it": "POP Serie 9",
   "api": [
    "pop9"
   ],
@@ -906,6 +992,7 @@
  },
  "PL": {
   "sn": "Platinum",
+  "it": "Platino",
   "api": [
    "pl1"
   ],
@@ -914,6 +1001,7 @@
  },
  "SF": {
   "sn": "Stormfront",
+  "it": "Fronte di Tempesta",
   "api": [
    "dp7"
   ],
@@ -930,6 +1018,7 @@
  },
  "LA": {
   "sn": "Legends Awakened",
+  "it": "Il Risveglio dei Miti",
   "api": [
    "dp6"
   ],
@@ -938,6 +1027,7 @@
  },
  "MD": {
   "sn": "Majestic Dawn",
+  "it": "Alba Suprema",
   "api": [
    "dp5"
   ],
@@ -946,6 +1036,7 @@
  },
  "pop7": {
   "sn": "POP Series 7",
+  "it": "POP Serie 7",
   "api": [
    "pop7"
   ],
@@ -954,6 +1045,7 @@
  },
  "GE": {
   "sn": "Great Encounters",
+  "it": "Incontri Leggendari",
   "api": [
    "dp4"
   ],
@@ -962,6 +1054,7 @@
  },
  "SW": {
   "sn": "Secret Wonders",
+  "it": "Prodigi Segreti",
   "api": [
    "dp3"
   ],
@@ -978,6 +1071,7 @@
  },
  "MT": {
   "sn": "Mysterious Treasures",
+  "it": "Tesori Misteriosi",
   "api": [
    "dp2"
   ],
@@ -986,6 +1080,7 @@
  },
  "DP": {
   "sn": "Diamond & Pearl",
+  "it": "Diamante & Perla",
   "api": [
    "dp1"
   ],
@@ -1002,6 +1097,7 @@
  },
  "pop5": {
   "sn": "POP Series 5",
+  "it": "POP Serie 5",
   "api": [
    "pop5"
   ],
@@ -1018,6 +1114,7 @@
  },
  "DF": {
   "sn": "Dragon Frontiers",
+  "it": "EX L'Isola dei Draghi",
   "api": [
    "ex15"
   ],
@@ -1026,6 +1123,7 @@
  },
  "pop4": {
   "sn": "POP Series 4",
+  "it": "POP Serie 4",
   "api": [
    "pop4"
   ],
@@ -1034,6 +1132,7 @@
  },
  "CG": {
   "sn": "Crystal Guardians",
+  "it": "EX Guardiani dei Cristalli",
   "api": [
    "ex14"
   ],
@@ -1042,6 +1141,7 @@
  },
  "HP": {
   "sn": "Holon Phantoms",
+  "it": "EX Fantasmi di Holon",
   "api": [
    "ex13"
   ],
@@ -1050,6 +1150,7 @@
  },
  "pop3": {
   "sn": "POP Series 3",
+  "it": "POP Serie 3",
   "api": [
    "pop3"
   ],
@@ -1058,6 +1159,7 @@
  },
  "tk2a": {
   "sn": "EX Trainer Kit 2 Plusle",
+  "it": "EX trainer Kit (Plusle)",
   "api": [
    "tk2a"
   ],
@@ -1066,6 +1168,7 @@
  },
  "tk2b": {
   "sn": "EX Trainer Kit 2 Minun",
+  "it": "EX trainer Kit (Ninun)",
   "api": [
    "tk2b"
   ],
@@ -1074,6 +1177,7 @@
  },
  "LM": {
   "sn": "Legend Maker",
+  "it": "EX La Leggenda di Mew",
   "api": [
    "ex12"
   ],
@@ -1082,6 +1186,7 @@
  },
  "DS": {
   "sn": "Delta Species",
+  "it": "EX Specie Delta",
   "api": [
    "ex11"
   ],
@@ -1090,6 +1195,7 @@
  },
  "UF": {
   "sn": "Unseen Forces",
+  "it": "EX Forze Segrete",
   "api": [
    "ex10"
   ],
@@ -1098,6 +1204,7 @@
  },
  "pop2": {
   "sn": "POP Series 2",
+  "it": "POP Serie 2",
   "api": [
    "pop2"
   ],
@@ -1106,6 +1213,7 @@
  },
  "EM": {
   "sn": "Emerald",
+  "it": "EX Smeraldo",
   "api": [
    "ex9"
   ],
@@ -1114,6 +1222,7 @@
  },
  "DX": {
   "sn": "Deoxys",
+  "it": "EX Deoxys",
   "api": [
    "ex8"
   ],
@@ -1130,6 +1239,7 @@
  },
  "RG": {
   "sn": "FireRed & LeafGreen",
+  "it": "EX RossoFuoco e VerdeFoglia",
   "api": [
    "ex6"
   ],
@@ -1138,6 +1248,7 @@
  },
  "pop1": {
   "sn": "POP Series 1",
+  "it": "POP Serie 1",
   "api": [
    "pop1"
   ],
@@ -1146,6 +1257,7 @@
  },
  "HL": {
   "sn": "Hidden Legends",
+  "it": "EX Leggende Nascoste",
   "api": [
    "ex5"
   ],
@@ -1170,6 +1282,7 @@
  },
  "MA": {
   "sn": "Team Magma vs Team Aqua",
+  "it": "EX Team Magma vs Team Idro",
   "api": [
    "ex4"
   ],
@@ -1178,6 +1291,7 @@
  },
  "DR": {
   "sn": "EX Dragon",
+  "it": "EX Drago",
   "api": [
    "ex3"
   ],
@@ -1194,6 +1308,7 @@
  },
  "SS": {
   "sn": "EX Sandstorm",
+  "it": "EX Tempesta di Sabbia",
   "api": [
    "ex2"
   ],
@@ -1202,6 +1317,7 @@
  },
  "RS": {
   "sn": "Ruby & Sapphire",
+  "it": "EX Rubino & Zaffiro",
   "api": [
    "ex1"
   ],
@@ -1330,6 +1446,7 @@
  },
  "WP": {
   "sn": "Black Star Promo",
+  "alias": "Wizards Promo WotC",
   "api": [
    "basep"
   ],
@@ -1346,6 +1463,7 @@
  },
  "BS": {
   "sn": "Base Set",
+  "it": "Set Base",
   "api": [
    "base1"
   ],

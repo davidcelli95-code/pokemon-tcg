@@ -3,3 +3,5 @@ __pycache__/
 *.tmp
 *_da_risolvere.csv
 .env
+tools/cache/
+originali/

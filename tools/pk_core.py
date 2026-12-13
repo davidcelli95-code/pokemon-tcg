@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import warnings
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -201,12 +201,38 @@ def set_api_ids(set_code):
     return sets[set_code]['api']
 
 
+CACHE_DIR = TOOLS / 'cache' / 'sets'   # fuori dal repo (.gitignore)
+
+
+def _cache_file(set_code):
+    return CACHE_DIR / (re.sub(r'[^A-Za-z0-9_-]', '_', set_code)[:40] + '.json')
+
+
+def _cache_days(set_code):
+    """Set usciti da più di 4 mesi: non cambiano più, 30 giorni. Set recenti: 2 giorni (possono arrivare carte)."""
+    try:
+        out = datetime.strptime(load_sets()[set_code]['data'], '%Y/%m/%d')
+    except (KeyError, ValueError):
+        return 2
+    return 30 if (datetime.now() - out).days > 120 else 2
+
+
 def set_cards(set_code):
-    """Tutte le carte di un set, per i suggerimenti mentre scrivi. Scaricate una volta, poi in memoria."""
+    """Tutte le carte di un set, per i suggerimenti mentre scrivi.
+    Scaricate una volta, poi in memoria e su disco (tools/cache/sets): il primo caricamento costava 8-40 s (DC 13/12/2026)."""
     ids = set_api_ids(set_code)
     with _cache_lock:
         if set_code in _set_cache:
             return _set_cache[set_code]
+    f = _cache_file(set_code)
+    try:
+        if time.time() - f.stat().st_mtime < _cache_days(set_code) * 86400:
+            out = json.loads(f.read_text(encoding='utf-8'))
+            with _cache_lock:
+                _set_cache[set_code] = out
+            return out
+    except (OSError, ValueError):
+        pass                           # niente cache o file rovinato: si riscarica
     q = '(' + ' OR '.join(f'set.id:{i}' for i in ids) + ')'
     cards = []
     for page in range(1, 11):          # 250 carte a pagina: alcuni set superano le 250
@@ -218,6 +244,13 @@ def set_cards(set_code):
     out = [slim(c) for c in cards]
     with _cache_lock:
         _set_cache[set_code] = out
+    try:                               # scrittura atomica: un file a metà non viene mai letto
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix('.tmp')
+        tmp.write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+        os.replace(tmp, f)
+    except OSError:
+        pass                           # la cache è un aiuto: se non si scrive, si va avanti
     return out
 
 
@@ -309,20 +342,40 @@ def save_photo(card_id, side, raw):
     return e
 
 
+def prices_of(f):
+    """Min, max e prezzo di una carta nuova (modulo e bulk, stessa regola: DC 13/12/2026).
+    Dal min si calcolano max (+20%) e prezzo (mediana); un max o prezzo scritto a mano vince.
+    Un max scritto da solo trascina il prezzo: mediana tra min e quel max (senza min: il max).
+    Rifiuta un prezzo sopra il max o un min sopra il max."""
+    given = {k: clean_price(f.get(k)) if str(f.get(k) or '').strip() else None for k in ('mn', 'mx', 'p')}
+    auto = prices_from_min(given['mn'])
+    mn = auto['mn']
+    mx = given['mx'] if given['mx'] is not None else auto['mx']
+    if given['p'] is not None:
+        p = given['p']
+    elif given['mx'] is not None:
+        p = round(statistics.median([mn, mx]), 2) if mn is not None else mx
+    else:
+        p = auto['p']
+    if mx is not None and mn is not None and mn > mx:
+        raise ValueError(f'il minimo ({mn}) è sopra il massimo ({mx})')
+    if mx is not None and p is not None and p > mx:
+        raise ValueError(f'il prezzo ({p}) è sopra il massimo ({mx})')
+    return {'mn': mn, 'mx': mx, 'p': p}
+
+
 def add_card(api_id, f):
     """Aggiunge una carta. f: n, num, note, c, l, e, mn, mx, p (tutti facoltativi). Restituisce la voce."""
     if not API_ID.match(str(api_id)):
         raise ValueError(f'id carta non valido: {str(api_id)[:40]}')
     if f.get('c') and f['c'] not in COND:
         raise ValueError(f'condizione non valida: {f["c"]}')
+    pr = prices_of(f)                  # prima della rete: un prezzo sbagliato si scopre subito
     card = api_get(f'cards/{api_id}')['data']
     sets = load_sets()
     code = next((c for c, v in sets.items() if card['set']['id'] in v['api']), card['set']['id'])
     meta = sets.get(code, {'sn': card['set']['name'], 'k': 'modern'})
     num = clean_text(f.get('num'), 20) or format_num(card)
-    # dal min si calcolano max e prezzo; un max o prezzo scritto esplicitamente (es. nel CSV) vince
-    auto = prices_from_min(clean_price(f.get('mn')))
-    price = lambda k: clean_price(f[k]) if str(f.get(k) or '').strip() else auto[k]
     with _lock:
         d = load_data()
         twin = next((x for x in d if x.get('api') == api_id), None)
@@ -342,7 +395,7 @@ def add_card(api_id, f):
              's': code, 'sn': meta['sn'], 'num': num, 'l': clean_text(f.get('l'), 20) or 'ITA',
              'e': clean_text(f.get('e'), 30) or 'Unlimited', 'c': f.get('c') or 'NM',
              'd': date.today().strftime('%d/%m/%Y'),
-             'mn': price('mn'), 'mx': price('mx'), 'p': price('p'), 'note': clean_text(f.get('note'), 200),
+             'mn': pr['mn'], 'mx': pr['mx'], 'p': pr['p'], 'note': clean_text(f.get('note'), 200),
              'img': img, 'k': meta['k'], 'o': -1, 't': slot, 'api': api_id}
         d.insert(insert_pos(d, code, num), e)
         for i, x in enumerate(d):      # o deve restare = indice: index.html apre D[o]

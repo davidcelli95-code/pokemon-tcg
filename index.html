@@ -11,9 +11,13 @@
 <meta name="theme-color" content="#2a75bb">
 <meta name="apple-mobile-web-app-title" content="Collezione">
 <script>/* tema subito, prima del disegno: evita il lampo chiaro */try{document.documentElement.dataset.theme=localStorage.getItem('pkm-tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* font in locale (DC 13/12/2026): niente richieste a Google Fonts. Plus Jakarta Sans, font variabile 400-800, licenza OFL (fonts/LEGGIMI.txt) */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin.woff2) format("woff2");
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-ext.woff2) format("woff2");
+ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* IDEA     il raccoglitore: ogni set è un foglio blu notte con i fori ad anello, le carte stanno in bustine trasparenti
    AUDACIA  una sola: il foglio del raccoglitore e il visore olografico; banda e filtri restano sobri
    COLORE   blu #2A75BB banda, giallo #FFCB05, inchiostro #1D2C5E, foglio #1E2A5C, bordo oro per i pezzi da 100 € in su
@@ -382,6 +386,31 @@ dialog.closing .info,dialog.closing .nav,dialog.closing .x{opacity:0;transition:
  .vw>.nav{display:none}
 }
 @media (min-width:761px){.navs{display:none}}
+/* ---------- telefono in orizzontale (DC 13/12/2026) ----------
+   scheda: carta a sinistra alta quanto lo schermo, dettagli compatti a destra, frecce ai lati;
+   binder a due pagine come sul PC (vedi `wide` nello script), dimensionato sull'altezza.
+   Viene dopo il blocco telefono: sui telefoni stretti in orizzontale (< 761 px) ne sovrascrive le regole */
+@media (orientation:landscape) and (max-height:520px){
+ .zb{width:min(100%,calc((100dvh - 96px) * 1.42 + 40px));margin-top:12px}
+ .vw{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:minmax(0,1fr);gap:6px;overflow:hidden;
+  padding:10px max(env(safe-area-inset-right,0px),8px) 10px max(env(safe-area-inset-left,0px),8px)}
+ .vw>.nav{display:grid;width:40px;height:40px}
+ .vin{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:18px;height:100%;min-height:0;align-items:center;justify-items:stretch}
+ .stage{container-type:normal;height:100%;min-height:0}
+ .c3{height:min(calc(100dvh - 20px),calc(42vw * 88 / 63));width:auto}
+ .c3.wide{height:auto;width:min(42vw,calc((100dvh - 20px) * 1.4))}
+ .info{grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;align-content:center;max-height:100%;overflow:auto;padding-right:40px;width:auto}
+ .info>*{grid-column:1/-1}
+ .info>.gira,.info>.pos{grid-column:auto}
+ .info .set{font-size:13px}
+ .info h2{font-size:22px}
+ .vp{padding:6px 12px}.vp b{font-size:24px}.vp span{font-size:13px}
+ .info dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:2px 10px;font-size:13px}
+ .info .pos{font-size:12.5px;text-align:left}
+ .gira{min-height:38px;padding:0 14px 0 11px;font-size:14px;justify-self:start}
+ .navs{display:none}
+ .x{top:8px;right:8px;width:40px;height:40px}
+}
 @media (prefers-reduced-motion:reduce){.pk .art,.pk img,.bar i{transition:none}}
 </style>
 </head>
@@ -621,7 +650,8 @@ function pageBack(i){
 const slot=(html,c)=>`<div class="slot ${c}">${html}<i class="cast"></i></div>`;
 // le immagini già in cache compaiono subito, senza dissolvenza
 function loaded(){for(const im of $('out').querySelectorAll('.pk img'))if(im.complete&&im.naturalWidth)im.classList.add('ok')}
-const wide=matchMedia('(min-width:761px)');      // da qui in su il binder è aperto su due pagine
+// binder aperto su due pagine: da 761 px in su, e sul telefono in orizzontale (basso e largo: DC 13/12/2026)
+const wide=matchMedia('(min-width:761px), (orientation:landscape) and (max-height:520px)');
 const two=()=>wide.matches;
 let TURN=null,flipAt=-1e9;                       // TURN: il giro in corso; flipAt: ultimo trascinamento di pagina
 function navUpdate(){

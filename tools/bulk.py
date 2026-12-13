@@ -7,7 +7,8 @@ Colonne (intestazione in prima riga, maiuscole e accenti indifferenti):
     nome, set, rarita            -> obbligatorie (oppure numero al posto del nome)
     condizione, lingua           -> facoltative (default NM, ITA): sono i filtri con cui leggi il min
     min                          -> inserzione più bassa su Cardmarket a parità di condizione e lingua;
-                                    max (+20%) e prezzo (mediana) li calcola il tool
+                                    max (+20%) e prezzo (mediana) li calcola il tool;
+                                    un max scritto da solo trascina il prezzo (mediana tra min e max)
     numero, edizione, note       -> facoltative
     max, prezzo                  -> facoltative: solo per forzare un valore diverso dalla regola
 Il CSV può usare ; o , come separatore (Excel in italiano salva con ;).
@@ -78,7 +79,12 @@ def main():
             continue
         c = cards[0]
         if dry:
-            pr = core.prices_from_min(core.clean_price(r.get('mn')))
+            try:                       # stessa regola dell'inserimento vero (core.prices_of): max a mano, controlli
+                pr = core.prices_of(r)
+            except ValueError as err:
+                print(f'  ! {tag}: {err}')
+                todo.append({**r, 'esito': str(err), 'candidati': ''})
+                continue
             print(f"  ✓ {tag} -> {c['name']} {c['num']} {c['rarity']} {r.get('c') or 'NM'} "
                   f"(min {pr['mn'] if pr['mn'] is not None else '—'} · max {pr['mx'] or '—'} · prezzo {pr['p'] or '—'})")
             continue
