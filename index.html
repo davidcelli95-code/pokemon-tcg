@@ -240,7 +240,7 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
 .flip.nf{transition:none}
 .face{position:absolute;inset:0;border-radius:4.5%/3.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
  background:#0e1636 no-repeat;background-size:1000% 500%;box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
-/* ogni faccia è un gruppo a sé: la fusione di colore di .foil/.glare resta dentro e non appiattisce il 3D di .flip
+/* ogni faccia è un gruppo a sé: la fusione di colore di .foil resta dentro e non appiattisce il 3D di .flip
    (senza, il front non veniva nascosto e da girata si vedeva specchiato al posto del back) */
 .face{isolation:isolate}
 .face.front{position:relative;height:100%;transform:rotateY(0deg)}
@@ -262,15 +262,65 @@ dialog.closing::backdrop{animation:bdout .45s ease-in forwards}
 dialog.opening .info,dialog.opening .vw>.nav,dialog.opening .x{animation:fin .35s .5s both}
 dialog.closing .info,dialog.closing .nav,dialog.closing .x{opacity:0;transition:opacity .15s}
 @keyframes fin{from{opacity:0;translate:0 8px}}
-/* luce sulla superficie: compare solo mentre tieni premuto, su tutte le carte */
-.glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .35s;
- background:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.8),rgba(255,255,255,.18) 32%,transparent 62%)}
-.c3.held .glare{opacity:calc(.15 + var(--m,0) * .5)}
-/* bande olografiche quasi invisibili a carta ferma; compaiono man mano che la inclini (--m, da 0 a 1) */
-.foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:calc(.05 + var(--m,0) * .5);transition:opacity .3s;
+/* olografia (DC 13/12/2026): quattro effetti, scelti da foilFx; la zona (cornice, reverse, carta intera) la decide foilStyle.
+   Tutti quasi invisibili a carta ferma, crescono inclinandola (--m, da 0 a 1). Niente riflesso bianco sulla superficie. */
+.foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge}
+/* ---- FASCE (attuale, invariata): reverse, IR, gold, ex/GX/V ---- */
+.fx-band{opacity:calc(.05 + var(--m,0) * .5);transition:opacity .3s;
  background:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.55),transparent 42%),
   repeating-linear-gradient(115deg,#ff6b8b 0 5%,#ffd36b 5% 10%,#6bffd1 10% 15%,#6bb5ff 15% 20%,#c56bff 20% 25%);
  background-size:100% 100%,240% 240%;background-position:center,calc(var(--px)*100%) calc(var(--py)*100%)}
+
+/* ---- PREMIUM: full art, SIR, Baby Shiny, rainbow ----
+   due fasce pastello incrociate che scorrono in versi opposti (interferenza "a seta"), trama incisa fine,
+   glitter che si accende solo dove passa la luce */
+.fx-prem{opacity:calc(.1 + var(--m,0) * .55);transition:opacity .3s;
+ background:
+  radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.45),transparent 48%),
+  repeating-linear-gradient(115deg,#ffb3c7 0 4%,#ffe6a8 4% 8%,#b8ffe4 8% 12%,#b3d4ff 12% 16%,#e0b8ff 16% 20%),
+  repeating-linear-gradient(-65deg,rgba(255,214,240,.55) 0 6%,rgba(190,255,245,.55) 6% 12%,rgba(205,200,255,.55) 12% 18%);
+ background-size:100% 100%,300% 300%,200% 200%;
+ background-position:center,calc(var(--px)*100%) calc(var(--py)*100%),calc((1 - var(--px))*100%) calc((1 - var(--py))*100%);
+ background-blend-mode:normal,normal,soft-light}
+.fx-prem::before{content:"";position:absolute;inset:0;mix-blend-mode:overlay;opacity:.55;
+ background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0 1px,transparent 1px 4px)}
+.fx-prem::after{content:"";position:absolute;inset:0;background:var(--glitter) 0 0/34% auto;
+ -webkit-mask:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.5) 22%,transparent 50%);
+ mask:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.5) 22%,transparent 50%)}
+
+/* ---- SIR: niente fasce, texture incisa marcata ----
+   lucentezza pastello continua (senza righe) + incisione a due livelli: tratteggio fine e segni casuali "spazzolati".
+   L'incisione si vede sempre un poco e si accende dove passa la luce; sopra, glitter fitto legato alla luce */
+.fx-sir{opacity:calc(.14 + var(--m,0) * .6);transition:opacity .3s;
+ background:
+  radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.5),transparent 50%),
+  linear-gradient(125deg,rgba(255,179,199,.45),rgba(255,230,168,.45),rgba(184,255,228,.45),rgba(179,212,255,.45),rgba(224,184,255,.45),rgba(255,179,199,.45));
+ background-size:100% 100%,320% 320%;background-position:center,calc(var(--px)*100%) calc(var(--py)*100%)}
+.fx-sir::before{content:"";position:absolute;inset:0;
+ background:var(--etch) 0 0/30% auto,
+  repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 .6px,transparent .6px 2.4px),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 .6px,transparent .6px 3.2px);
+ -webkit-mask:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.7) 28%,rgba(0,0,0,.3) 65%);
+ mask:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.7) 28%,rgba(0,0,0,.3) 65%)}
+.fx-sir::after{content:"";position:absolute;inset:0;background:var(--glitter) 0 0/22% auto;
+ -webkit-mask:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.6) 25%,transparent 55%);
+ mask:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.6) 25%,transparent 55%)}
+
+/* ---- COSMO: holo vintage ----
+   lamina arcobaleno tenue + campo di stelle e bolle colorato dallo stesso arcobaleno in movimento:
+   inclinando la carta le stelle cambiano colore e si accendono vicino alla luce */
+.fx-cosmo{opacity:calc(.22 + var(--m,0) * .7);transition:opacity .3s;
+ background:
+  radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.5),transparent 50%),
+  linear-gradient(125deg,rgba(255,107,139,.42),rgba(255,211,107,.42),rgba(107,255,209,.42),rgba(107,181,255,.42),rgba(197,107,255,.42),rgba(255,107,139,.42));
+ background-size:100% 100%,300% 300%;background-position:center,calc(var(--px)*100%) calc(var(--py)*100%)}
+.fx-cosmo::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(125deg,#ff6b8b,#ffd36b,#6bffd1,#6bb5ff,#c56bff,#ff6b8b,#ffd36b,#6bffd1) 0 0/400% 400%;
+ background-position:calc(var(--px)*100%) calc(var(--py)*100%);
+ -webkit-mask:var(--stars) 0 0/38% auto,radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.8) 35%,rgba(0,0,0,.45) 75%);
+ -webkit-mask-composite:source-in;
+ mask:var(--stars) 0 0/38% auto,radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),#000 0,rgba(0,0,0,.8) 35%,rgba(0,0,0,.45) 75%);
+ mask-composite:intersect}
 .info{display:grid;gap:14px;align-content:center}
 .info .set{margin:0;color:#b8c8f0;font-size:15px}
 .info h2{margin:0;font:800 clamp(28px,3.4vw,42px)/1.05 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.01em}
@@ -302,9 +352,23 @@ dialog.closing .info,dialog.closing .nav,dialog.closing .x{opacity:0;transition:
  .leaf::before{left:10px;width:18px;background-size:18px 33.3%}.leaf::after{left:33px}
  .pockets{grid-template-columns:repeat(3,1fr);gap:8px}
  .pk .art{inset:4px}.pk .tag{right:5px;bottom:5px;font-size:11.5px;padding:2px 6px 2px 5px;gap:4px}.pk .tag i{width:7px;height:7px}
- .vw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:56px 12px 14px;gap:12px;overflow:auto}
- .vin{grid-template-columns:1fr;gap:18px;justify-items:center}
- .c3{height:auto;width:min(78vw,330px)}
+ /* scheda: tutto dentro lo schermo, senza scroll. Le info prendono quanto serve, la carta il resto:
+    .stage è un contenitore e la carta si misura su di lui (cqh/cqw), con le proporzioni della carta vera */
+ .vw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);padding:calc(60px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));overflow:hidden}
+ .vin{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px;height:100%;min-height:0;justify-items:stretch}
+ .stage{container-type:size;min-height:0;height:100%}
+ .c3{height:min(100cqh,calc(100cqw * 88 / 63));width:auto}
+ .c3.wide{height:auto;width:min(100cqw,calc(100cqh * 1.4))}
+ .info{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center}
+ .info>*{grid-column:1/-1}
+ .info>.gira,.info>.pos,.info>.navs{grid-column:auto}
+ .info .set{font-size:13px}
+ .info h2{font-size:clamp(20px,6vw,26px)}
+ .vp{padding:7px 12px}.vp b{font-size:24px}.vp span{font-size:13px}
+ .info dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:2px 10px;font-size:13px}
+ .info .pos{font-size:12.5px;text-align:center}
+ .gira{min-height:40px;padding:0 14px 0 11px;font-size:14px}
+ .navs .nav{width:42px;height:42px}
  .zb{padding:12px;border-radius:18px}
  .zb::before{inset:4px;border-radius:14px;border-width:2px}
  .zb::after,.zip,.notch{display:none}
@@ -312,9 +376,9 @@ dialog.closing .info,dialog.closing .nav,dialog.closing .x{opacity:0;transition:
  .pg .pk .art{box-shadow:0 0 0 2px rgba(214,226,255,.12),0 0 0 3px rgba(255,255,255,.28),0 4px 8px rgba(0,0,0,.55)}
  .pg .pk .tag{font-size:10px;padding:1px 5px 1px 4px}
  .bcap{font-size:11px}
- .gira{justify-self:center}
+ .gira{justify-self:start}
  .info{width:100%}
- .navs{display:flex;justify-content:center;gap:16px}
+ .navs{display:flex;justify-content:flex-end;gap:8px}
  .vw>.nav{display:none}
 }
 @media (min-width:761px){.navs{display:none}}
@@ -384,8 +448,8 @@ dialog.closing .info,dialog.closing .nav,dialog.closing .x{opacity:0;transition:
   <button class="nav" id="vprev" type="button" aria-label="Carta precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="vin">
    <div class="stage" id="stage"><div class="c3" id="c3"><div class="flip" id="flip">
-    <div class="face front" id="vfront"><img id="vimg" alt=""><span class="foil" id="vfoil"></span><span class="glare"></span></div>
-    <div class="face back" id="vbackf" aria-hidden="true"><img id="vback" alt=""><span class="glare"></span></div>
+    <div class="face front" id="vfront"><img id="vimg" alt=""><span class="foil" id="vfoil"></span></div>
+    <div class="face back" id="vbackf" aria-hidden="true"><img id="vback" alt=""></div>
    </div></div></div>
    <div class="info">
     <p class="set" id="vset"></p>
@@ -445,6 +509,42 @@ function foilStyle(x){
  if(k==='rev')return `clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${win||`${l}% ${t}%,${l}% ${b}%,${r}% ${b}%,${r}% ${t}%,${l}% ${t}%`})`;
  return k==='full'?'':'display:none';
 }
+// quale effetto, sopra la zona decisa da holoKind/foilStyle: fasce (reverse, IR, gold, ex/V), premium (full art,
+// Baby Shiny, rainbow), SIR (niente fasce, incisione marcata), cosmo (holo vintage e ristampe 30th)
+function foilFx(x){
+ const k=holoKind(x),t=x.note||'';
+ if(!k)return '';
+ if(k==='rev')return 'band';
+ if(/\bSIR\b|\bSAR\b|special illustration/i.test(t))return 'sir';
+ if(/full art|\bUR\b|ultra rare|rainbow|baby shiny/i.test(t))return 'prem';
+ if(/\bIR\b|\bAR\b|illustration rare|trainer gallery|gold|\bHR\b|hyper|secret/i.test(t))return 'band';
+ if(x.k==='vintage'||k==='frame'&&/reprint/i.test(t))return 'cosmo';
+ return 'band';
+}
+// trame generate una volta, con seme fisso: sempre uguali
+function rnd(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const svgUrl=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+function stars(){
+ const r=rnd(7),S=200;let g='<defs><radialGradient id="b"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+ for(let i=0;i<150;i++)g+=`<circle cx="${(r()*S).toFixed(1)}" cy="${(r()*S).toFixed(1)}" r="${(.35+r()*.7).toFixed(2)}" fill="#fff" opacity="${(.5+r()*.5).toFixed(2)}"/>`;
+ for(let i=0;i<26;i++)g+=`<circle cx="${(r()*S).toFixed(1)}" cy="${(r()*S).toFixed(1)}" r="${(1.2+r()*1.3).toFixed(2)}" fill="#fff"/>`;
+ for(let i=0;i<7;i++){const x=r()*S,y=r()*S,rr=4+r()*8;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="url(#b)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr*.9).toFixed(1)}" fill="none" stroke="#fff" stroke-width=".5" opacity=".6"/>`}
+ return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}">${g}</svg>`);
+}
+function glitter(){
+ const r=rnd(3),S=100;let g='';
+ for(let i=0;i<140;i++)g+=`<circle cx="${(r()*S).toFixed(1)}" cy="${(r()*S).toFixed(1)}" r="${(.3+r()*.8).toFixed(2)}" fill="#fff" opacity="${(.35+r()*.65).toFixed(2)}"/>`;
+ return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}">${g}</svg>`);
+}
+function etch(){
+ const r=rnd(11),S=120;let g='';
+ for(let i=0;i<260;i++){const x=r()*S,y=r()*S,a=r()*Math.PI,l=1.5+r()*5;
+  g+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.cos(a)*l).toFixed(1)}" y2="${(y+Math.sin(a)*l).toFixed(1)}" stroke="#fff" stroke-width="${(.3+r()*.4).toFixed(2)}" opacity="${(.35+r()*.65).toFixed(2)}" stroke-linecap="round"/>`}
+ return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}">${g}</svg>`);
+}
+document.documentElement.style.setProperty('--etch',etch());
+document.documentElement.style.setProperty('--stars',stars());
+document.documentElement.style.setProperty('--glitter',glitter());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // useGrouping 'always': in italiano il browser non metterebbe il punto nei numeri di 4 cifre (9760 ma 11.796)
 const int=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'});
@@ -453,6 +553,7 @@ const $=id=>document.getElementById(id);
 const sum=(a,f)=>a.reduce((t,x)=>t+(+x[f]||0),0);
 const sprite=x=>x.t?`background-image:url(sp/${x.t[0]}.jpg);background-position:${x.t[1]/9*100}% ${x.t[2]/4*100}%`:'';
 const BACK='deco/retro.jpg';                    // retro comune finché la carta non ha la sua foto (campo b)
+new Image().src=BACK;                            // precaricato: serve nella scheda e nel retro delle pagine del binder
 const PER=9;                                    // tasche per pagina del binder
 // animazioni sempre attive, anche se Windows chiede di ridurle (scelta di David del 05/12/2026)
 let D=[],cur=[],vi=-1,PAGES=[],pg=0,st={q:'',s:'',c:'',k:'',so:'album',v:'fogli'};
@@ -506,6 +607,17 @@ function page(i,side){
  const p=PAGES[i],cells=p?p.idx.map(j=>pocket(cur[j],j)).join(''):'';
  return `<div class="pg ${side}"><div class="pi"><div class="pockets">${cells}${'<span class="pk vuota" aria-hidden="true"></span>'.repeat(PER-(p?p.idx.length:0))}</div><p class="bcap">${p?esc(p.t)+(p.n>1?` · ${p.k}/${p.n}`:''):''}</p></div></div>`;
 }
+// la pagina i vista da dietro (telefono, retro del foglio che gira): dove sul fronte c'è una carta si vede il suo back.
+// Da dietro la pagina è specchiata: la colonna 1 del fronte è la 3 del retro (DC 13/12/2026)
+function pageBack(i){
+ const p=PAGES[i],cells=[];
+ for(let k=0;k<PER;k++){
+  const j=p?.idx[k-2*(k%3)+2],x=j!=null?cur[j]:null;
+  cells.push(!x?'<span class="pk vuota" aria-hidden="true"></span>'
+   :`<span class="pk" aria-hidden="true"><span class="art">${x.b||x.k!=='sealed'?`<img src="${esc(x.b||BACK)}" alt="" decoding="async">`:''}</span></span>`);
+ }
+ return `<div class="pg l"><div class="pi"><div class="pockets">${cells.join('')}</div><p class="bcap"></p></div></div>`;
+}
 const slot=(html,c)=>`<div class="slot ${c}">${html}<i class="cast"></i></div>`;
 // le immagini già in cache compaiono subito, senza dissolvenza
 function loaded(){for(const im of $('out').querySelectorAll('.pk img'))if(im.complete&&im.naturalWidth)im.classList.add('ok')}
@@ -535,23 +647,24 @@ const MAXBEND=[0,10,16];                          // gradi massimi di piega: cer
 const CORE=.0035,CARD=.0075;             // foglio nero sottile; carta + sleeve per lato
 // bordo libero della pagina visto di taglio: per ogni riga di tasche carta del front (se c'è), anima, carta del back (se c'è).
 // Tra le righe e ai margini le tasche sono saldate: resta solo l'anima. fi = pagina del front (destra), bi = del back (sinistra)
-function edgeHTML(fi,bi,W){
- const core=CORE*W,card=CARD*W,has=(i,c,r)=>!!PAGES[i]?.idx[r*3+c];
+function edgeHTML(fi,bi,W,mirror){
+ const core=CORE*W,card=CARD*W,has=(i,c,r)=>PAGES[i]?.idx[r*3+c]!=null;
  const lay=on=>`<i class="${on?'ec':'ee'}" style="width:${card}px"></i>`;
- const rows=[0,1,2].map(r=>`<b class="er">${lay(has(fi,2,r))}<i class="eo" style="width:${core}px"></i>${lay(has(bi,0,r))}</b>`).join('');
+ // mirror: il retro è la stessa pagina vista da dietro, quindi al bordo esterno c'è di nuovo la colonna 3 del fronte
+ const rows=[0,1,2].map(r=>`<b class="er">${lay(has(fi,2,r))}<i class="eo" style="width:${core}px"></i>${lay(mirror?has(fi,2,r):has(bi,0,r))}</b>`).join('');
  return `<div class="ed" style="width:${core+2*card}px;background:linear-gradient(90deg,transparent ${card}px,#050506 ${card}px ${card+core}px,transparent ${card+core}px)">${rows}</div>`;
 }
 // il foglio che gira: pannello del dorso > pannello centrale > pannello esterno, uno dentro l'altro (si sommano le rotazioni).
 // Fronte = pagina destra che parte; retro = pagina sinistra che arriva (ogni pannello ne mostra la striscia giusta).
 // Le due facce stanno a ±metà spessore; nelle cerniere una fascia scura evita che la piega apra una fessura.
-function leafHTML(fi,bi,W){
- const front=page(fi,'r'),back=page(bi,'l'),t=(CORE+2*CARD)*W;
+function leafHTML(fi,bi,W,mirror){
+ const front=page(fi,'r'),back=mirror?pageBack(fi):page(bi,'l'),t=(CORE+2*CARD)*W;
  const w=[HINGE[0]*W,(HINGE[1]-HINGE[0])*W,(1-HINGE[1])*W],x=[0,w[0],w[0]+w[1]];
  // la faccia sborda di 1 px per lato (copre le giunte): il contenuto va quindi spostato di +1 px, non di -1
  const face=(cls,html,left)=>`<div class="fc ${cls}" style="left:-1px;right:-1px"><div class="fp" style="left:${-left}px">${html}</div><i class="sh"></i></div>`;
  let h='';
  for(let k=2;k>=0;k--){
-  const edge=k===2?edgeHTML(fi,bi,W):'',hinge=k?`<div class="ed hg" style="left:0;width:${t}px"></div>`:'';
+  const edge=k===2?edgeHTML(fi,bi,W,mirror):'',hinge=k?`<div class="ed hg" style="left:0;width:${t}px"></div>`:'';
   h=`<div class="sg" style="width:${w[k]}px">${face('fr',front,x[k]-1)}${face('bk',back,W-x[k]-w[k]-1)}${hinge}${edge}${h}</div>`;
  }
  return `<div class="leaf3" style="--pw:${W}px;--t2:${(t/2).toFixed(2)}px">${h}</div>`;
@@ -561,12 +674,17 @@ function startTurn(d){                            // d = 1 avanti, -1 indietro
  if(TURN||!bk||to<0||to>=PAGES.length)return null;
  const W=bk.querySelector('.sr').offsetWidth,lo=d>0?pg:to,hi=d>0?to:pg;
  bk.innerHTML=two()?slot(page(lo,'l'),'sl')+slot(page(hi+1,'r'),'sr')+leafHTML(lo+1,hi,W)
-                   :slot(page(hi,'r'),'sr')+leafHTML(lo,-1,W);
+                   :slot(page(hi,'r'),'sr')+leafHTML(lo,-1,W,true);
  loaded();
  const leaf=bk.querySelector('.leaf3'),sg=[...leaf.querySelectorAll('.sg')];
  const a0=d>0?0:-180;
+ // telefono: un solo movimento da 0 a -END gradi sulla costola (TT). Fino a -180 lo fanno i pannelli con la loro fisica,
+ // oltre è tutto il foglio che continua a ruotare (ex) fino dietro la pagina nuova; l'album si sposta (pan) secondo l'angolo
+ const tt=d>0?0:-END;
  TURN={d,to,W,sg,sh:sg.map(s=>[...s.children].filter(c=>c.classList.contains('fc')).map(f=>f.lastElementChild)),
-  cast:[...bk.querySelectorAll('.cast')],leaf,t2:(CORE+2*CARD)*W/2,th:[a0,a0,a0],om:[0,0,0],T:a0,gy:.5,drag:false,end:null};
+  cast:[...bk.querySelectorAll('.cast')],leaf,t2:(CORE+2*CARD)*W/2,th:[a0,a0,a0],om:[0,0,0],T:a0,gy:.5,drag:false,end:null,
+  TT:tt,ex:two()?0:Math.min(0,tt+180),pan:0,fin:null,
+  own:sg.map(s=>[...s.children].filter(c=>!c.classList.contains('sg')))};
  paintTurn();return TURN;
 }
 // un passo di fisica (gradi, secondi): il bordo esterno insegue il bersaglio, ogni pannello insegue quello più esterno
@@ -595,7 +713,25 @@ function paintTurn(){
  t.sg[2].style.transform=`rotateY(${th[2]-th[1]}deg)`;
  for(let k=0;k<3;k++)t.sg[k].style.setProperty('--cs',(CARD*t.W*.9*Math.abs(Math.sin(th[k]*R))).toFixed(2)+'px');
  // ombra di ogni pannello secondo il suo angolo, sfumata verso quella del vicino: le cerniere sembrano pieghe, non tagli
- const a=th.map(v=>.4*Math.sin(-v*R));
+ // t.ex: rotazione in più di tutto il foglio sulla costola (piega dietro, solo telefono). Oltre -270° il foglio è
+ // dietro la pagina nuova: passa sotto (z-index) quando è di taglio, quindi il cambio non si vede
+ const ex=t.ex||0;
+ t.leaf.style.transformOrigin='0 50%';
+ t.leaf.style.transform=ex?`rotateY(${ex.toFixed(2)}deg)`:'';
+ // il pannello esterno anticipa gli altri: appena il più girato supera il taglio (-270°) mostrerebbe il fronte,
+ // quindi da lì il foglio sta dietro la pagina nuova; la parte ancora a sinistra del dorso resta visibile
+ t.leaf.style.zIndex=Math.min(...th)+ex<-270?'-1':'';
+ // telefono: quale faccia esiste lo decide l'angolo di ogni pannello, non il backface del browser
+ // (con tante rotazioni 3D annidate Firefox a tratti mostra la faccia girata di spalle):
+ // fronte solo prima della verticale (-90°), retro tra -90° e il taglio (-270°), oltre il taglio niente (dietro il blocco)
+ if(!two())for(let k=0;k<3;k++){
+  const a=th[k]+ex;
+  for(const el of t.own[k]){
+   const on=el.classList.contains('fr')?a>-90:el.classList.contains('bk')?a<=-90&&a>-270:a>-270;
+   el.style.visibility=on?'':'hidden';
+  }
+ }
+ const a=th.map(v=>.4*Math.abs(Math.sin(-(v+ex)*R)));   // abs: oltre -180 il foglio torna a scurirsi girandosi
  for(let k=0;k<3;k++){
   const l=k?(a[k-1]+a[k])/2:a[k],r=k<2?(a[k+1]+a[k])/2:a[k];
   for(const [j,el] of t.sh[k].entries()){           // j 0 = fronte, 1 = retro (sul retro destra e sinistra si scambiano)
@@ -604,20 +740,33 @@ function paintTurn(){
    el.style.background=`linear-gradient(90deg,rgba(0,0,0,${L.toFixed(3)}),rgba(0,0,0,${a[k].toFixed(3)}) 22%,rgba(0,0,0,${a[k].toFixed(3)}) 78%,rgba(0,0,0,${Rr.toFixed(3)}))`;
   }
  }
- const sA=Math.sin(-th[0]*R);
- document.querySelector('.zb')?.style.setProperty('--turn',Math.sin(-th[2]*R).toFixed(3));   // 0 a pagina ferma, 1 a metà giro: niente salti a fine giro
+ const sA=Math.sin(-th[0]*R),zb=document.querySelector('.zb');
+ zb?.style.setProperty('--turn',Math.sin(-th[2]*R).toFixed(3));   // 0 a pagina ferma, 1 a metà giro: niente salti a fine giro
+ if(zb&&!two())zb.style.transform=t.pan?`translateX(${t.pan.toFixed(1)}px)`:'';
  t.cast.forEach(c=>{c.style.opacity=(c.parentNode.classList.contains('sr')?.6:.4)*sA});
 }
 let lastTs=0;
 function loop(ts){
  const t=TURN;if(!t)return;
  const dt=Math.min(.034,lastTs?(ts-lastTs)/1000:.016);lastTs=ts;
- // frecce e pulsanti: il bersaglio avanza lungo tutto il giro come una mano (lento all'inizio e alla fine)
+ const mob=!two();
+ // frecce e pulsanti: il bersaglio avanza lungo tutto il giro come una mano (lento all'inizio e alla fine);
+ // lasciata la pagina sul telefono (ease 'out'): parte alla velocità del dito e rallenta solo all'arrivo
  if(t.sweep){const s=t.sweep;if(s.t0==null)s.t0=ts;   // l'orologio parte dal primo fotogramma: niente scatto iniziale
-  const q=Math.min(1,(ts-s.t0)/s.dur),e=q<.5?4*q*q*q:1-(-2*q+2)**3/2;t.T=s.from+(s.to-s.from)*e;if(q>=1){t.sweep=null;t.end=s.to}}
+  const q=Math.min(1,(ts-s.t0)/s.dur),e=s.ease==='out'?1-(1-q)**3:q<.5?4*q*q*q:1-(-2*q+2)**3/2,v=s.from+(s.to-s.from)*e;
+  if(mob)t.TT=v;else t.T=v;
+  if(q>=1){t.sweep=null;if(mob){t.fin=s.to;t.end=Math.max(-180,s.to)}else t.end=s.to}}
+ if(mob){t.T=Math.max(-180,t.TT);t.ex=Math.min(0,t.TT+180)}
  for(let i=0;i<4;i++)stepTurn(dt/4);
+ // album: una sola campana sull'angolo del foglio, 0 a pagina ferma, massimo a -135°, di nuovo 0 a -270° (foglio di taglio)
+ if(mob)t.pan=PAN*t.W*Math.sin(Math.PI*Math.max(0,Math.min(1,-(t.th[0]+t.ex)/270)));
  paintTurn();
- if(!t.drag&&t.end!==null&&t.th.every(a=>Math.abs(a-t.end)<.12)&&t.om.every(w=>Math.abs(w)<3)){
+ if(mob){
+  // dietro la pagina nuova il foglio non si vede più: si chiude subito, senza aspettare che i pannelli si fermino
+  // chiuso solo quando anche il pannello meno girato è oltre il taglio (-270°)
+  const hid=t.fin===-END&&Math.max(...t.th)+t.ex<-270,rest=t.fin===0&&t.th.every(a=>Math.abs(a)<.12)&&t.om.every(w=>Math.abs(w)<3);
+  if(!t.drag&&(hid||rest)){if(t.d>0?hid:rest)pg=t.to;TURN=null;drawAlbum();return}
+ }else if(!t.drag&&t.end!==null&&t.th.every(a=>Math.abs(a-t.end)<.12)&&t.om.every(w=>Math.abs(w)<3)){
   if(t.end===(t.d>0?-180:0))pg=t.to;
   TURN=null;drawAlbum();return;
  }
@@ -630,11 +779,20 @@ function releaseTurn(){
  const p=t.d>0?-t.th[2]/180:1+t.th[2]/180,v=t.d>0?-t.om[2]:t.om[2];
  const done=v>260||(p>.5&&v>-260);
  const from=t.d>0?0:-180,dest=t.d>0?-180:0;   // angolo di partenza e di arrivo del giro
+ if(!two()){                                    // telefono: il movimento continua fino in fondo (dietro l'album) o torna
+  const p2=t.d>0?p:(t.TT+END)/END,ok=t.d>0?done:v>260||(p2>.5&&v>-260),to=(t.d>0)===ok?-END:0;
+  t.sweep={t0:null,from:t.TT,to,dur:250+900*Math.abs(to-t.TT)/END,ease:'out'};return;
+ }
  t.end=t.T=done?dest:from;
 }
 // frecce e pulsanti: lo stesso movimento, come se la pagina fosse presa poco sotto il centro
 const SWEEP=1400;                                // durata del giro con frecce e pulsanti, in millisecondi
-function turn(d){const t=startTurn(d);if(!t)return;t.gy=.62;t.auto=true;t.sweep={t0:null,dur:SWEEP,from:d>0?0:-180,to:d>0?-180:0};run()}
+const PAN=.5;                                    // telefono: spostamento massimo dell'album, in frazioni di pagina
+const END=275,SWEEPM=1700;                       // telefono: angolo finale (appena oltre il taglio, -270: il rallentamento si vede mentre sparisce) e durata
+function turn(d){
+ const t=startTurn(d);if(!t)return;t.gy=.62;t.auto=true;
+ t.sweep=two()?{t0:null,dur:SWEEP,from:d>0?0:-180,to:d>0?-180:0}:{t0:null,dur:SWEEPM,from:d>0?0:-END,to:d>0?-END:0};run();
+}
 // porta il binder alla pagina che contiene la carta i (alla chiusura della scheda), senza animazione
 function goToCard(i){
  const p=PAGES.findIndex(x=>x.idx.includes(i));if(p<0)return;
@@ -659,8 +817,10 @@ $('out').addEventListener('pointermove',e=>{
  const t=TURN;if(!t||!t.drag)return;
  t.gy=Math.min(1,Math.max(0,(e.clientY-t.top)/t.h));
  // il punto preso sta a g·W dal dorso: dalla sua x si ricava l'angolo del bordo esterno
- if(two()||t.d>0)t.T=-Math.acos(Math.max(-1,Math.min(1,(e.clientX-t.spine)/(t.g*t.W))))*180/Math.PI;
- else t.T=-180+Math.max(0,Math.min(1,(e.clientX-t.x0)/t.W))*180;  // telefono, indietro: la pagina arriva da sinistra
+ // sul telefono il dorso si sposta con l'album (t.pan)
+ const a=two()||t.d>0?-Math.acos(Math.max(-1,Math.min(1,(e.clientX-t.spine-t.pan)/(t.g*t.W))))*180/Math.PI
+  :-END+Math.max(0,Math.min(1,(e.clientX-t.x0)/t.W))*END;          // telefono, indietro: la pagina esce da dietro l'album
+ if(two())t.T=a;else t.TT=a;
  flipAt=performance.now();
 });
 const dragEnd=e=>{if(!pd||e.pointerId!==pd.id)return;pd=null;if(TURN&&TURN.drag){releaseTurn();flipAt=performance.now()}};
@@ -718,7 +878,7 @@ function setFlip(on,instant){
 function markOut(i){for(const p of $('out').querySelectorAll('.pk.fuori'))p.classList.remove('fuori');if(i>=0&&dlg.open)$('out').querySelector(`.pk[data-i="${i}"]`)?.classList.add('fuori')}
 function show(i){
  vi=i;const x=cur[i],c=COND[x.c]||['','',x.c];
- c3.classList.toggle('wide',x.k==='sealed');$('vfoil').style.cssText=foilStyle(x);
+ c3.classList.toggle('wide',x.k==='sealed');$('vfoil').style.cssText=foilStyle(x);$('vfoil').className='foil fx-'+(foilFx(x)||'band');
  canFlip=x.k!=='sealed'||!!x.b;$('vflip').hidden=!canFlip;setFlip(false,true);
  $('vfront').style.cssText=sprite(x);
  setImg($('vimg'),x.f||x.img);$('vimg').alt=x.n;
