@@ -235,7 +235,7 @@ dialog::backdrop{background:rgba(6,10,28,.82);backdrop-filter:blur(6px)}
 .stage{perspective:1000px;display:grid;place-items:center}
 /* tre livelli: .c3 si inclina col puntatore, .flip gira fronte/retro, .face ritaglia (overflow sul .c3 appiattirebbe il 3D) */
 .c3{--px:.5;--py:.5;position:relative;height:min(78dvh,620px);aspect-ratio:63/88;transform-style:preserve-3d;cursor:pointer;touch-action:none;
- transform:rotateX(calc((var(--py) - .5) * -14deg)) rotateY(calc((var(--px) - .5) * 18deg));transition:transform .55s cubic-bezier(.25,1.6,.45,1)}
+ transform:rotateX(calc((var(--py) - .5) * -28deg)) rotateY(calc((var(--px) - .5) * 36deg));   /* fino a ±14° e ±18° (era la metà): DC 13/12/2026 */transition:transform .55s cubic-bezier(.25,1.6,.45,1)}
 /* tenuta premuta: la carta segue il dito senza ritardo; lasciandola torna dritta con il rimbalzo della transizione sopra */
 .c3.held{transition:transform .09s ease-out}
 .c3.wide{aspect-ratio:auto;height:auto;width:min(60vw,560px);cursor:default}
