@@ -89,11 +89,10 @@ input[disabled]{background:var(--off);color:var(--sub)}
 /* valore */
 .cm{display:grid;gap:12px;padding:16px;border-radius:12px;background:var(--tasca);border:2px dashed var(--riga)}
 .cm p{margin:0;font-size:14.5px;max-width:62ch}
-.price{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:end}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end}
+.price input:not(:placeholder-shown){border-color:var(--blu)}   /* campo scritto a mano: vince sulla regola */
 .eur{position:relative}.eur input{padding-right:34px;font-variant-numeric:tabular-nums}
 .eur::after{content:"€";position:absolute;right:13px;bottom:12px;color:var(--sub);font-weight:600}
-output{display:grid;gap:2px;font-size:13.5px;color:var(--sub);min-width:84px}
-output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* azione e stato */
 .go{font:650 17px var(--display);min-height:54px;border:0;border-radius:12px;background:var(--navy);color:var(--giallo);cursor:pointer;padding:0 28px;justify-self:start}
@@ -135,7 +134,7 @@ output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabu
  .side{position:static;order:-1;grid-template-columns:120px minmax(0,1fr);justify-items:start;align-items:center;gap:8px 16px}
  .sleeve{grid-row:span 2;padding:6px;border-radius:10px}.sleeve .ph{display:none}
  .who{text-align:left}.band h1{font-size:24px}.band img{height:36px}
- .price{grid-template-columns:1fr 1fr}.price label{grid-column:1/-1}
+ .price{grid-template-columns:1fr 1fr}.price label:first-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.sleeve.in img{animation:none}}
 </style>
@@ -181,10 +180,10 @@ output b{font:650 20px var(--display);color:var(--ink);font-variant-numeric:tabu
     <p id="howto">Scegli la carta: qui comparirà il link a Cardmarket con i filtri da impostare.</p>
     <div class="price">
      <label>Inserzione più bassa<span class="eur"><input id="mn" inputmode="decimal" placeholder="0,00"></span></label>
-     <output id="omx" for="mn">Massimo<b>—</b></output>
-     <output id="op" for="mn">Prezzo<b>—</b></output>
+     <label>Massimo<span class="eur"><input id="mx" inputmode="decimal" placeholder="0,00"></span></label>
+     <label>Prezzo<span class="eur"><input id="p" inputmode="decimal" placeholder="0,00"></span></label>
     </div>
-    <p class="hint">Il massimo è l'inserzione più bassa più il 20%, il prezzo è la mediana tra i due. Senza inserzione la carta entra senza valore.</p>
+    <p class="hint">Il massimo è l'inserzione più bassa più il 20%, il prezzo è la mediana tra i due: in grigio vedi il valore della regola. Scrivi nel campo per forzarne uno tuo, svuotalo per tornare alla regola. Senza inserzione né prezzo la carta entra senza valore.</p>
    </div>
   </section>
 
@@ -212,6 +211,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const eur=v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const COND={MT:['#1b7f3b','#fff','Mint'],NM:['#4caf50','#fff','Near Mint'],EX:['#a5d46a','#1d2c5e','Excellent'],GD:['#ffcb05','#1d2c5e','Good'],LP:['#f7a440','#1d2c5e','Light Played'],PL:['#e8673a','#fff','Played'],PO:['#cc0000','#fff','Poor']};
+// nome completo della rarità, nel tooltip sulla sigla (le sigle sono le chiavi di pk_core.RARITY)
+const RAR={C:'Common, comune',U:'Uncommon, non comune',R:'Rare, rara',Holo:'Rare Holo, rara olografica (anche LV.X, Prime, BREAK)',RR:'Double Rare, doppia rara (ex, EX, GX, V, VMAX, VSTAR)',IR:'Illustration Rare, illustrazione rara (anche Trainer Gallery)',SIR:'Special Illustration Rare, illustrazione rara speciale',UR:'Ultra Rare, ultra rara (full art)',HR:'Hyper Rare, iper rara (oro, arcobaleno, segreta)',ACE:'ACE SPEC Rare',Shining:'Shining, Shiny, Radiant, Amazing Rare',Promo:'Promo, carta promozionale'};
 const LANG={ITA:'Italiano',ENG:'Inglese',JAP:'Giapponese',CHN:'Cinese',KOR:'Coreano',DEU:'Tedesco',FRA:'Francese'};
 let META={},CARDS=[],view=[],active=-1,sel=null,setName='';
 const q=$('q'),list=$('list');
@@ -229,7 +230,7 @@ Promise.all([api('/api/sets'),fetch('/data.json').then(r=>r.json())]).then(([m,d
  META=m;const used=new Set(d.map(x=>x.s)),all=Object.entries(m.sets);
  const opt=([k,v])=>`<option value="${esc(k)}"${v.api.length?'':' disabled'}>${esc(v.sn)} (${esc(k)})${v.api.length?'':', da inserire a mano'}</option>`;
  $('set').innerHTML=`<option value="">Scegli il set</option><optgroup label="Già nella tua collezione">${all.filter(([k])=>used.has(k)).map(opt).join('')}</optgroup><optgroup label="Tutti gli altri">${all.filter(([k])=>!used.has(k)).map(opt).join('')}</optgroup>`;
- $('rar').insertAdjacentHTML('beforeend',['',...Object.keys(m.rarity)].map(r=>`<label><input type="radio" name="rar" value="${esc(r)}"${r?'':' checked'}><span>${r?esc(r):'Tutte'}</span></label>`).join(''));
+ $('rar').insertAdjacentHTML('beforeend',['',...Object.keys(m.rarity)].map(r=>`<label title="${esc(r?RAR[r]||(m.rarity[r]||[]).join(', '):'Tutte le rarità')}"><input type="radio" name="rar" value="${esc(r)}"${r?'':' checked'}><span>${r?esc(r):'Tutte'}</span></label>`).join(''));
  $('cond').insertAdjacentHTML('beforeend',Object.entries(COND).map(([k,c])=>`<label title="${c[2]}"><input type="radio" name="cond" value="${k}"${k==='NM'?' checked':''}><span style="--cb:${c[0]};--cf:${c[1]}">${k}</span></label>`).join(''));
  let last='';try{last=localStorage.getItem('pkm-ins-set')||''}catch(e){}
  if(last&&m.sets[last]?.api.length){$('set').value=last;loadSet()}
@@ -289,7 +290,7 @@ q.addEventListener('blur',()=>setTimeout(closeList,120));
 function noteFor(c){const r=Object.entries(META.rarity).find(([,v])=>v.includes(c.rarity));return r&&META.note[r[0]]||''}
 function pick(c){
  sel=c;q.value=c.name;closeList();
- $('n').value=c.name;$('note').value=noteFor(c);$('mn').value='';calc();
+ $('n').value=c.name;$('note').value=noteFor(c);$('mn').value='';$('mx').value='';$('p').value='';calc();
  const s=$('sleeve');s.className='sleeve full';s.innerHTML=`<img src="${esc(c.large)}" alt="${esc(c.name)}">`;
  s.querySelector('img').addEventListener('load',()=>s.classList.add('in'),{once:true});
  $('wn').textContent=c.name;$('ws').textContent=`${c.set}, n. ${c.num}`;$('wr').textContent=c.rarity||'';$('who').hidden=false;
@@ -306,24 +307,48 @@ function howto(){
 }
 $('cond').addEventListener('change',howto);$('l').addEventListener('change',howto);
 
-// anteprima della regola: il valore salvato lo ricalcola il server (pk_core.prices_from_min)
-function calc(){
- const v=parseFloat($('mn').value.trim().replace(',','.')),ok=Number.isFinite(v)&&v>=0,mx=v+v*(META.markup??0.2),p=(v+mx)/2;
- $('omx').innerHTML='Massimo<b>'+(ok?eur(mx):'—')+'</b>';$('op').innerHTML='Prezzo<b>'+(ok?eur(p):'—')+'</b>';
- $('tag').hidden=!(ok&&sel);if(ok){$('tp').textContent=eur(p);$('tr').textContent=eur(v)+' – '+eur(mx)}
+// campo prezzo: null se vuoto, numero se valido, NaN se scritto male
+const num=id=>{const s=$(id).value.trim();if(!s)return null;const v=parseFloat(s.replace(',','.'));return Number.isFinite(v)&&v>=0?v:NaN};
+const ok=v=>Number.isFinite(v);                       // false per null e NaN
+const r2=v=>ok(v)?Math.round(v*100)/100:null;
+const it=v=>ok(v)?v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2}):'0,00';
+
+// valori effettivi di massimo e prezzo: un campo scritto a mano vince, uno vuoto segue la regola
+// mn, mxMan, pMan: numero oppure null (vuoto); restituisce {mx,p} con numeri o null
+function prezzi(mn,mxMan,pMan){
+ const k=META.markup??0.2;
+ // DC 13/12/2026: un massimo a mano trascina il prezzo (mediana tra min e quel massimo); senza min il prezzo è il massimo
+ const mx=mxMan??(mn!==null?mn+mn*k:null);
+ const p=pMan??(mn!==null&&mx!==null?(mn+mx)/2:mx);
+ return {mx,p};
 }
-$('mn').addEventListener('input',calc);
+
+// anteprima: senza campi a mano il valore salvato lo ricalcola il server (pk_core.prices_from_min)
+function calc(){
+ const mn=num('mn'),mxMan=num('mx'),pMan=num('p');
+ const r=prezzi(ok(mn)?mn:null,ok(mxMan)?mxMan:null,ok(pMan)?pMan:null);
+ $('mx').placeholder=it(ok(mn)?mn+mn*(META.markup??0.2):null);   // la regola pura
+ $('p').placeholder=it(r.p);                                     // ciò che vale se lasci vuoto
+ $('tag').hidden=!(ok(r.p)&&sel);
+ if(ok(r.p)){$('tp').textContent=eur(r.p);$('tr').textContent=[mn,r.mx].filter(ok).map(eur).join(' – ')}
+}
+for(const id of ['mn','mx','p'])$(id).addEventListener('input',calc);
 
 // ---------- aggiunta ----------
 $('add').addEventListener('click',async()=>{
  if(!sel)return;$('add').disabled=true;status('Scarico l\'immagine e aggiorno la collezione…');
  try{
   const mn=$('mn').value.trim().replace(',','.');
-  const x=await api('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api:sel.api,n:$('n').value,c:radio('cond'),l:$('l').value,e:$('e').value,mn,note:$('note').value})});
+  const bad=['mn','mx','p'].find(id=>Number.isNaN(num(id)));
+  if(bad)throw new Error('Valore non valido nel campo '+({mn:'inserzione più bassa',mx:'massimo',p:'prezzo'})[bad]+': scrivi un numero, es. 12,50.');
+  // nessun campo a mano: mx e p vuoti, li calcola il server con la regola; altrimenti mando i valori effettivi
+  const man=num('mx')!==null||num('p')!==null,r=prezzi(ok(num('mn'))?num('mn'):null,num('mx'),num('p'));
+  const mx=man?r2(r.mx):'',p=man?r2(r.p):'';
+  const x=await api('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api:sel.api,n:$('n').value,c:radio('cond'),l:$('l').value,e:$('e').value,mn,mx,p,note:$('note').value})});
   status(`Aggiunta alla collezione: ${x.n}, ${x.num}${x.twin?'. È un doppione: uso la stessa immagine.':'.'}`,'ok');
   $('sess').hidden=false;
   $('done').insertAdjacentHTML('afterbegin',`<li><img src="${esc(sel.small)}" alt=""><span>${esc(x.n)} <small>${esc(x.sn)}, ${esc(x.num)}, ${esc(x.c)}</small></span><em>${x.p!=null?eur(x.p):'senza valore'}</em></li>`);
-  q.value='';$('n').value='';$('note').value='';$('mn').value='';clearSel();calc();q.focus();
+  q.value='';$('n').value='';$('note').value='';$('mn').value='';$('mx').value='';$('p').value='';clearSel();calc();q.focus();
  }catch(err){status(err.message,'err');$('add').disabled=false}
 });
 }
